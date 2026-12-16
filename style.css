@@ -2340,8 +2340,15 @@ body {
 .qa-table {
   width: 100%;
   min-width: 700px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.86rem;
+}
+
+.qa-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
 .qa-table th {
@@ -2353,7 +2360,7 @@ body {
   border-bottom: 2px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 5;
 }
 
 .qa-table td {
