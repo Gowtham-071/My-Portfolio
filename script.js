@@ -177,6 +177,7 @@ window.addEventListener('load', function() {
   
   counters.forEach(counter => {
     const target = parseFloat(counter.dataset.target);
+    const suffix = counter.dataset.suffix || '';
     const isDecimal = !Number.isInteger(target);
     let current = 0;
     const duration = 2000; // 2 seconds
@@ -193,7 +194,7 @@ window.addEventListener('load', function() {
       if (isDecimal) {
         counter.textContent = current.toFixed(2);
       } else {
-        counter.textContent = Math.floor(current) + '+';
+        counter.textContent = Math.floor(current) + suffix;
       }
       
       if (progress < 1) {
@@ -203,7 +204,7 @@ window.addEventListener('load', function() {
         if (isDecimal) {
           counter.textContent = target.toFixed(2);
         } else {
-          counter.textContent = target + '+';
+          counter.textContent = target + suffix;
         }
       }
     }

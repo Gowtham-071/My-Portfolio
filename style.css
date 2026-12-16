@@ -214,15 +214,15 @@ body {
 
 .btn-resume:hover {
   background: var(--primary);
-  color: white;
+  color: #000000;
 }
 
 .hero-stats {
   display: flex;
   justify-content: center;
-  gap: 4rem;
+  gap: 2.5rem;
   flex-wrap: wrap;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
 .stat {
@@ -2145,6 +2145,7 @@ body {
   align-items: flex-start;
   gap: 1rem;
   background: #0f172a;
+  flex-shrink: 0;
 }
 
 .qa-modal-header h3 {
@@ -2183,7 +2184,11 @@ body {
   padding: 0.9rem 1.8rem;
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
   background: var(--bg-dark);
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #0a0a0a;
 }
 
 .qa-tab-btn {
@@ -2215,6 +2220,31 @@ body {
   padding: 1.2rem 1.8rem;
   overflow: auto;
   flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #0f172a;
+}
+
+.qa-modal-body::-webkit-scrollbar,
+.qa-modal-tabs::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.qa-modal-body::-webkit-scrollbar-track,
+.qa-modal-tabs::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.qa-modal-body::-webkit-scrollbar-thumb,
+.qa-modal-tabs::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}
+
+.qa-modal-body::-webkit-scrollbar-thumb:hover,
+.qa-modal-tabs::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
 
 .qa-table {
@@ -2314,6 +2344,7 @@ body {
   gap: 1rem;
   flex-wrap: wrap;
   background: #0f172a;
+  flex-shrink: 0;
 }
 
 .qa-modal-note {
