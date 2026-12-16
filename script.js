@@ -14,23 +14,23 @@ document.addEventListener('DOMContentLoaded', function() {
   
   console.log('✅ Canvas initialized:', size, 'x', size);
   
-  // Programming language badges for globe
+  // Technology & infrastructure badges for 3D globe
   const badges = [
     { name: 'Python', url: 'https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54' },
-    { name: 'Java', url: 'https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white' },
+    { name: 'Linux', url: 'https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black' },
+    { name: 'Playwright', url: 'https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white' },
+    { name: 'SQL', url: 'https://img.shields.io/badge/SQL-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white' },
+    { name: 'Git', url: 'https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white' },
+    { name: 'Docker', url: 'https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white' },
+    { name: 'GCP', url: 'https://img.shields.io/badge/GoogleCloud-4285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white' },
+    { name: 'Pandas', url: 'https://img.shields.io/badge/pandas-150458.svg?style=for-the-badge&logo=pandas&logoColor=white' },
+    { name: 'NumPy', url: 'https://img.shields.io/badge/numpy-013243.svg?style=for-the-badge&logo=numpy&logoColor=white' },
+    { name: 'TensorFlow', url: 'https://img.shields.io/badge/TensorFlow-FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white' },
+    { name: 'PyTorch', url: 'https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white' },
+    { name: 'Flask', url: 'https://img.shields.io/badge/flask-000.svg?style=for-the-badge&logo=flask&logoColor=white' },
     { name: 'JavaScript', url: 'https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E' },
     { name: 'HTML5', url: 'https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white' },
-    { name: 'CSS3', url: 'https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white' },
-    { name: 'SQL', url: 'https://img.shields.io/badge/SQL-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white' },
-    { name: 'C', url: 'https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white' },
-    { name: 'NumPy', url: 'https://img.shields.io/badge/numpy-013243.svg?style=for-the-badge&logo=numpy&logoColor=white' },
-    { name: 'Pandas', url: 'https://img.shields.io/badge/pandas-150458.svg?style=for-the-badge&logo=pandas&logoColor=white' },
-    { name: 'TensorFlow', url: 'https://img.shields.io/badge/TensorFlow-FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white' },
-    { name: 'Flask', url: 'https://img.shields.io/badge/flask-000.svg?style=for-the-badge&logo=flask&logoColor=white' },
-    { name: 'MySQL', url: 'https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white' },
-    { name: 'MongoDB', url: 'https://img.shields.io/badge/MongoDB-4ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white' },
-    { name: 'GCP', url: 'https://img.shields.io/badge/GoogleCloud-4285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white' },
-    { name: 'Docker', url: 'https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white' }
+    { name: 'CSS3', url: 'https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white' }
   ];
   
   const icons = [];
@@ -177,7 +177,7 @@ window.addEventListener('load', function() {
   
   counters.forEach(counter => {
     const target = parseFloat(counter.dataset.target);
-    const isDecimal = target === 8.00;
+    const isDecimal = !Number.isInteger(target);
     let current = 0;
     const duration = 2000; // 2 seconds
     const startTime = performance.now();
@@ -201,7 +201,7 @@ window.addEventListener('load', function() {
       } else {
         // Final value
         if (isDecimal) {
-          counter.textContent = '8.00';
+          counter.textContent = target.toFixed(2);
         } else {
           counter.textContent = target + '+';
         }
@@ -369,3 +369,138 @@ document.addEventListener('DOMContentLoaded', function() {
 console.log('🚀 Portfolio fully loaded!');
 console.log('✨ Features: 3D Globe, CGPA Animation, Accordion Timeline, Scrollable Certifications');
 console.log('📧 Contact form emails sent to: saigowtham712@gmail.com via FormSubmit');
+
+// ==================== INTERACTIVE QA SAMPLE PREVIEW MODAL ====================
+const qaSampleData = {
+  dawa: {
+    summary: 'Dawa — E-Pharmacy, CRM Assign Queue, RBAC, Supervisor Session Audit, Rewards & Apache JMeter Load Tests (10 Sample Cases)',
+    headers: ['TC ID', 'Module / Type', 'Scenario', 'Expected vs. Actual Result', 'Status', 'Severity'],
+    rows: [
+      ['DW-CRM-01', 'Assign Queue · Functional', 'Summary cards display live order counts', 'Counts matched underlying queue DB records accurately.', 'Pass', 'High'],
+      ['DW-CRM-02', 'Assign Queue · Functional', 'Channel filter isolates Web, Cart & RX orders', 'Isolated RX leads cleanly; Reset restored full unfiltered queue.', 'Pass', 'High'],
+      ['DW-RBAC-03', 'Permissions · Security', 'Unauthenticated direct URL access redirects to login', 'Blocked access in incognito and redirected to /login with zero data exposure.', 'Pass', 'Critical'],
+      ['DW-SUP-04', 'Supervisor · Data Integrity', 'Inactive Agents = Total minus Active', 'Verified arithmetic consistency (Total=10, Active=1, Inactive=9).', 'Pass', 'High'],
+      ['DW-SUP-05', 'Supervisor · Telemetry', 'Client IP logs actual user IP instead of proxy IP', 'Defect: Logged internal GCP proxy IP (169.254.169.126) instead of X-Forwarded-For.', 'Fail', 'Critical'],
+      ['DW-SUP-06', 'Supervisor · Telemetry', 'Agent search queries increment Searches counter', 'Defect: Counter remained 0; search API lacked session event logging.', 'Fail', 'Critical'],
+      ['DW-REW-07', 'Rewards · Boundary', 'Reject Flash Sale when discount > 100%', 'Form blocked 120% discount and showed 1–100% range error.', 'Pass', 'High'],
+      ['DW-TKT-09', 'Ticketing · E2E', 'Customer raises order ticket visible in CRM', 'Ticket created cleanly and synced to CRM queue with linked Order ID.', 'Pass', 'Critical'],
+      ['DW-PERF-10', 'Web & ERP · JMeter Load', 'Concurrent load across browse & auth endpoints', 'Captured baseline throughput & latency CSV; zero 5xx server crashes.', 'Pass', 'Medium']
+    ]
+  },
+  mangalmai: {
+    summary: 'Mangalmai — Storefront Auth, Admin Discounts Rules, Boundary Checks & Blog CMS (10 Sample Cases)',
+    headers: ['TC ID', 'Module / Type', 'Scenario', 'Expected vs. Actual Result', 'Status', 'Severity'],
+    rows: [
+      ['MG-AUTH-01', 'Authentication · UI', 'Password visibility toggle (Show / Hide)', 'Input toggled cleanly between masked password and plain text.', 'Pass', 'Medium'],
+      ['MG-AUTH-02', 'Authentication · Functional', 'Forgot Password link routes to recovery workflow', 'Navigated cleanly to /account/forgot-password with valid reset controls.', 'Pass', 'High'],
+      ['MG-DSC-03', 'Admin Discounts · Functional', 'Status tabs show dynamic badge counts & filter rows', 'Counts matched rows (All: 1, Active: 1, Scheduled: 0) with clean empty states.', 'Pass', 'Medium'],
+      ['MG-DSC-04', 'Admin Discounts · Validation', 'Submitting discount with End Date < Start Date', 'Defect: Unhandled backend exception returned HTTP 500 instead of validation message.', 'Fail', 'Critical'],
+      ['MG-DSC-05', 'Admin Discounts · Boundary', 'Percentage (>100%) and negative max discount bounds', 'Fields allowed entering 101111% and -111 without inline bounds.', 'Minor Issue', 'High'],
+      ['MG-DSC-06', 'Admin Discounts · Layout', 'Sticky Save/Discard bar clears bottom form inputs', 'Sticky footer bar partially obscured bottom fields due to missing padding.', 'Minor Issue', 'Medium'],
+      ['MG-BLG-08', 'Blog CMS · Functional', 'Category and Featured filters isolate matching posts', 'Both dropdown filters combined cleanly to show matching posts.', 'Pass', 'Medium'],
+      ['MG-ADM-10', 'Admin Security · Session', 'Idle session timeout redirects with notice', 'Blocked by extended idle-wait requirement during sprint window.', 'Blocked', 'Medium']
+    ]
+  },
+  mcube: {
+    summary: 'Mcube — Playwright E2E Automation, India vs. Dubai Regional Parity & Technical SEO/GEO Audit (10 Sample Cases)',
+    headers: ['TC ID', 'Module / Type', 'Scenario', 'Expected vs. Actual Result', 'Status', 'Severity'],
+    rows: [
+      ['MC-AUT-01', 'Signup · Playwright E2E', 'Empty signup form renders 4 inline validation errors', 'Verified automatically in signup-login.spec.ts.', 'Pass', 'High'],
+      ['MC-AUT-02', 'Signup · Playwright E2E', 'Invalid email format blocks form submission', 'Browser native validationMessage triggered; submission blocked.', 'Pass', 'High'],
+      ['MC-AUT-03', 'Search · Playwright E2E', 'Header search bar filters catalog by keyword', 'Navigated to /shop?q=Spider-Man with matching titles (home.spec.ts).', 'Pass', 'High'],
+      ['MC-CMP-04', 'India vs Dubai · Parity', 'Navigation mega-menus (PS5, PS4, Switch) parity', 'Dubai storefront mega-menu triggers and sub-links matched India reference.', 'Pass', 'Medium'],
+      ['MC-CMP-05', 'India vs Dubai · Parity', 'Header brand logo & loyalty coins icon in Dubai store', 'Defect: Brand logo and Coins icon were missing in Dubai (AE) header.', 'Fail', 'Medium'],
+      ['MC-SEO-06', 'Blog · SSR Audit', 'Article HTML is Server-Side Rendered for crawlers', 'Defect (DEF-001): Raw server HTML had 0 chars of blog body (client-JS only).', 'Fail', 'Critical'],
+      ['MC-SEO-07', 'Blog · Slug Routing', 'Posts resolve via keyword slugs (/blog/<slug>)', 'Defect (DEF-002): Router forced numeric IDs and crashed on slug URLs.', 'Fail', 'Critical'],
+      ['MC-SEO-08', 'Blog · JSON-LD / GEO', 'HTML head includes BlogPosting, Breadcrumb & FAQPage', 'Defect (DEF-003): Zero JSON-LD structured data blocks rendered.', 'Fail', 'Critical'],
+      ['MC-SEO-09', 'Blog · Canonicals & Sitemap', 'Self-referencing canonical tag & /sitemap-blog.xml', 'Defect: Canonical hardcoded to homepage; /sitemap-blog.xml returned 404.', 'Fail', 'High'],
+      ['MC-SEO-10', 'Blog · HTTP Status', 'Disabled/draft blog post returns true HTTP 404', 'Defect (DEF-012): Returned HTTP 200 OK soft-404 instead of 404.', 'Fail', 'High']
+    ]
+  },
+  quedash: {
+    summary: 'Quedash — Sales Analytics Views, Filter Synchronization & 3-Way Financial KPI Reconciliation (10 Sample Cases)',
+    headers: ['TC ID', 'Module / Type', 'Scenario', 'Expected vs. Actual Result', 'Status', 'Severity'],
+    rows: [
+      ['QD-PSV-01', 'Primary Sales · Navigation', 'Page initializes with active route & MTD default range', 'Sidebar route highlighted cleanly with Monthly MTD filter active.', 'Pass', 'High'],
+      ['QD-PSV-02', 'Primary Sales · Filtering', 'Single Brand filter updates KPIs, panel & tables', 'All dashboard widgets filtered dynamically to the selected brand.', 'Pass', 'High'],
+      ['QD-PSV-04', 'Primary Sales · Reconciliation', 'Brand table sum reconciles with top Net Sales KPI', 'Sum (2.8869 Cr eq.) matched Net Sales KPI (2.89 Cr) within rounding tolerance.', 'Pass', 'Critical'],
+      ['QD-PSV-05', 'Primary Sales · Reconciliation', 'Monthly chart & KPI cards stay synced under Brand filter', 'Filtered KPIs and chart bars matched 100%; reset restored aggregate totals.', 'Pass', 'Critical'],
+      ['QD-PSV-06', 'Primary Sales · UI Audit', 'Platform panel labels render without truncation', 'Minor Issue: Label truncated ("Swigg...") without hover tooltip or click-filter.', 'Minor Issue', 'Medium'],
+      ['QD-TSCW-07', 'Tertiary City · Filtering', 'Platform dropdown updates Source & Region tables', 'Both tables filtered accurately; "All Platforms" restored totals.', 'Pass', 'High'],
+      ['QD-TSCW-08', 'Tertiary City · Metrics', 'Metric dropdown switches Revenue, Units & Litres', 'All numeric columns and unit formatting updated accurately.', 'Pass', 'High'],
+      ['QD-TSV-09', 'Tertiary Sales · Modal', 'Target/Budget modal validates dropdowns & inputs', 'Modal controls and structured numeric entry verified.', 'Pass', 'Medium']
+    ]
+  },
+  defects: {
+    summary: 'Cross-Project Sample Defect Log — High-Impact Root Cause & Fix Recommendations (8 Logged Bugs)',
+    headers: ['Defect ID', 'Project · Module', 'Summary', 'Root Cause & Fix Recommendation', 'Impact', 'Severity'],
+    rows: [
+      ['BUG-DAWA-01', 'Dawa · Supervisor', 'Logs GCP proxy IP (169.254.169.126) instead of client IP', 'Reads socket peer IP. Fix: Read X-Forwarded-For header server-side.', 'Defect', 'Critical'],
+      ['BUG-DAWA-02', 'Dawa · Telemetry', 'Searches counter permanently stays at 0', 'Search endpoint lacks event logging. Fix: Emit SEARCH_EXECUTED events.', 'Defect', 'Critical'],
+      ['BUG-MG-03', 'Mangalmai · Discounts', 'End Date < Start Date causes HTTP 500 server crash', 'Missing date-order guard. Fix: Validate EndDate > StartDate in schema & API.', 'Defect', 'Critical'],
+      ['BUG-MG-04', 'Mangalmai · Discounts', 'Sticky footer overlaps inputs; % allows >100%', 'Missing bottom padding & input bounds. Fix: Add clearance + min/max validation.', 'UX Bug', 'Minor Issue'],
+      ['BUG-MC-05', 'Mcube · Blog SEO', 'Client-side rendering leaves raw HTML empty for crawlers', 'No SSR/SSG template. Fix: Server-render blog HTML for bots & AI crawlers.', 'Defect', 'Critical'],
+      ['BUG-MC-06', 'Mcube · Blog Routing', 'Rejects URL slugs; lacks JSON-LD & dynamic canonical', 'Forces numeric ID & static head. Fix: Resolve by slug + inject schema tags.', 'Defect', 'Critical'],
+      ['BUG-MC-07', 'Mcube · Regional Parity', 'Dubai header missing brand logo & coins icon', 'Template divergence on AE build. Fix: Sync AE header partial with IN.', 'Parity Bug', 'Medium'],
+      ['BUG-QD-08', 'Quedash · Sales View', 'Platform label truncates without tooltip or click-filter', 'Fixed label width & no handler. Fix: Add title tooltip & row cross-filter.', 'UX Bug', 'Medium']
+    ]
+  }
+};
+
+function statusBadgeClass(status) {
+  const s = status.toLowerCase();
+  if (s.includes('pass')) return 'qa-pill-pass';
+  if (s.includes('fail') || s.includes('defect')) return 'qa-pill-fail';
+  if (s.includes('minor') || s.includes('ux') || s.includes('parity')) return 'qa-pill-minor';
+  return 'qa-pill-blocked';
+}
+
+function severityBadgeClass(sev) {
+  const s = sev.toLowerCase();
+  if (s === 'critical') return 'qa-sev-critical';
+  if (s === 'high') return 'qa-sev-high';
+  if (s === 'medium') return 'qa-sev-medium';
+  return 'qa-sev-low';
+}
+
+function renderQaTab(tabKey) {
+  const data = qaSampleData[tabKey] || qaSampleData.dawa;
+  const summaryEl = document.getElementById('qaModalSummary');
+  const theadEl = document.getElementById('qaModalThead');
+  const tbodyEl = document.getElementById('qaModalTbody');
+  if (!summaryEl || !theadEl || !tbodyEl) return;
+
+  document.querySelectorAll('.qa-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabKey);
+  });
+
+  summaryEl.textContent = data.summary;
+  theadEl.innerHTML = '<tr>' + data.headers.map(h => `<th>${h}</th>`).join('') + '</tr>';
+  tbodyEl.innerHTML = data.rows.map(r => {
+    return '<tr>' + r.map((cell, i) => {
+      if (i === 4) return `<td><span class="qa-pill ${statusBadgeClass(cell)}">${cell}</span></td>`;
+      if (i === 5) return `<td><span class="qa-pill ${severityBadgeClass(cell)}">${cell}</span></td>`;
+      if (i === 0) return `<td><strong>${cell}</strong></td>`;
+      return `<td>${cell}</td>`;
+    }).join('') + '</tr>';
+  }).join('');
+}
+
+function openQaModal(defaultTab = 'dawa') {
+  const modal = document.getElementById('qaPreviewModal');
+  if (!modal) return;
+  renderQaTab(defaultTab);
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQaModal() {
+  const modal = document.getElementById('qaPreviewModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeQaModal();
+});
