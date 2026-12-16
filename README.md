@@ -14,13 +14,29 @@ This portfolio is actively maintained and evolves with my career growth.
 ## Tech Stack
 - HTML5, CSS3, JavaScript
 - Canvas-based 3D Globe Visualization
-- Responsive UI (Desktop & Mobile)
+- Interactive QA Sample Preview Modal & Responsive UI (Desktop & Mobile)
+
+---
+
+## Portfolio Preview
+
+### Hero Section
+![Hero Section](assets/Hero%20Section.png)
+
+### Technical Arsenal
+![Technical Arsenal](assets/Technical%20Section.png)
+
+### Featured Projects & QA Coverage
+![Projects Section](assets/Projects%20Section.png)
+
+### Beyond Code & Moments
+![Beyond Code](assets/Beyond%20Code%20Section.png)
 
 ---
 
 ## Featured Highlights
 - **Infrastructure Specialist @ Kyndryl** (`Oct 2026 – Present`) — Enterprise IT infrastructure, cloud operations, and systems administration
-- **Cross-Platform QA @ Dragbin** (`Jun 2026 – Present`) — Web, Ubuntu (Linux), Windows, and Android testing (all major platforms except iOS)
+- **Cross-Platform QA @ Dragbin** (`Jun 2026 – Present`) — Web, Ubuntu (Linux), Windows, and Android testing
 - **Software QA Tester @ RampUp Infotech** (`Jun – Aug 2026`) — End-to-end QA across **Dawa**, **Mangalmai**, **Mcube**, and **Quedash** ([Download Sample QA Test Cases](assets/RampUp_QA_Sample_Test_Cases.xlsx))
 - **Multi-Modal Financial Document Forgery Detection** — Accepted at **IEEE ICDCA 2026** (`85.0%` accuracy, `0.926` AUC-ROC across `3,786` invoices)
 - **Real-Time System Monitoring Dashboard** — `Python`, `Streamlit`, `psutil`
@@ -44,4 +60,4 @@ This portfolio is actively maintained and evolves with my career growth.
 
 ---
 
-_This portfolio is current as of **15-12-2026**._
+_This portfolio is current as of **16-12-2026**._
