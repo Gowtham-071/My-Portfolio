@@ -525,3 +525,29 @@ function closeMobileMenu() {
   navLinks.classList.remove('mobile-open');
   btn.setAttribute('aria-expanded', 'false');
 }
+
+// ==================== CONTACT QUICK TOPICS & COPY EMAIL ====================
+function selectContactTopic(chip, subjectText) {
+  const subjectInput = document.getElementById('contactSubject');
+  if (subjectInput) {
+    subjectInput.value = subjectText;
+    subjectInput.focus();
+  }
+  document.querySelectorAll('.topic-chip').forEach(btn => {
+    btn.classList.toggle('active', btn === chip);
+  });
+}
+
+function copyContactEmail(btn) {
+  const email = 'saigowtham712@gmail.com';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy Email';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+}
