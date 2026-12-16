@@ -485,6 +485,9 @@ function renderQaTab(tabKey) {
       return `<td>${cell}</td>`;
     }).join('') + '</tr>';
   }).join('');
+
+  const bodyEl = document.querySelector('.qa-modal-body');
+  if (bodyEl) bodyEl.scrollTop = 0;
 }
 
 function openQaModal(defaultTab = 'dawa') {
