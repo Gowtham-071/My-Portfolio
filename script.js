@@ -502,5 +502,25 @@ function closeQaModal() {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeQaModal();
+  if (e.key === 'Escape') {
+    closeQaModal();
+    closeMobileMenu();
+  }
 });
+
+// ==================== MOBILE NAVIGATION MENU ====================
+function toggleMobileMenu() {
+  const navLinks = document.getElementById('navLinks');
+  const btn = document.querySelector('.mobile-menu-btn');
+  if (!navLinks || !btn) return;
+  const isOpen = navLinks.classList.toggle('mobile-open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+function closeMobileMenu() {
+  const navLinks = document.getElementById('navLinks');
+  const btn = document.querySelector('.mobile-menu-btn');
+  if (!navLinks || !btn) return;
+  navLinks.classList.remove('mobile-open');
+  btn.setAttribute('aria-expanded', 'false');
+}
