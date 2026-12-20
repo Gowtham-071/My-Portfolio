@@ -258,9 +258,11 @@ window.addEventListener('scroll', () => {
 
 // ==================== CAROUSEL AUTO-ROTATOR WITH SYNCHRONIZED TIMING ====================
 const carouselState = {
-  'sit-event': { current: 0, total: 2, interval: null, duration: 3000 },        // 2 images: 3s per image = 6s total
-  'cause-2025': { current: 0, total: 2, interval: null, duration: 3000 },       // 2 images: 3s per image = 6s total
-  'social-service': { current: 0, total: 4, interval: null, duration: 3000 }    // 4 images: 3s per image = 12s total
+  'kyndryl-townhall': { current: 0, total: 4, interval: null, duration: 3000 },
+  'kyndryl-join': { current: 0, total: 3, interval: null, duration: 3000 },
+  'cause-2025': { current: 0, total: 2, interval: null, duration: 3000 },
+  'sit-event': { current: 0, total: 3, interval: null, duration: 3000 },
+  'social-service': { current: 0, total: 6, interval: null, duration: 3000 }
 };
 
 function switchCarousel(carouselName, imageIndex) {

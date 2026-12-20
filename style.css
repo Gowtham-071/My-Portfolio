@@ -987,81 +987,70 @@ body {
   overflow: hidden;
 }
 
-/* Position Row 1 cards - will animate down */
-.moments-column .moment-carousel-card {
+/* Position Slot 1 and Slot 2 cleanly stacked in the same frame — zero overlap */
+.moments-column .moment-slot-1,
+.moments-column .moment-slot-2 {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
   width: 100%;
+  height: 100%;
 }
 
-/* Position Row 2 cards off-screen below initially */
-.moments-column .moment-card-row2 {
-  position: absolute;
-  top: calc(100% + 1.5rem);
-  left: 0;
-  right: 0;
-  width: 100%;
-}
-
-/* Column Flow Animation - Row1 card flows down and exits */
-@keyframes columnFlow {
-  0% {
+@keyframes momentSlot1 {
+  0%, 44% {
+    opacity: 1;
     transform: translateY(0);
+    pointer-events: auto;
+    z-index: 2;
   }
-  50% {
-    transform: translateY(0);
+  50%, 94% {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    z-index: 1;
   }
   100% {
-    transform: translateY(calc(100% + 1.5rem));
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    z-index: 2;
   }
 }
 
-/* Reverse Flow Animation - Row2 card flows up from below and enters */
-@keyframes columnFlowReverse {
-  0% {
-    transform: translateY(0);
+@keyframes momentSlot2 {
+  0%, 44% {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    z-index: 1;
   }
-  50% {
-    transform: translateY(calc(-100% - 1.5rem));
+  50%, 94% {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    z-index: 2;
   }
   100% {
-    transform: translateY(calc(-100% - 1.5rem));
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    z-index: 1;
   }
 }
 
-/* Column 0 (SIT) - 2 images × 3s = 6s view + 6s Row2 = 12s total cycle */
-.moments-column[data-column="0"] .moment-carousel-card {
-  animation: columnFlow 12s linear infinite;
+.moments-column .moment-slot-1 {
+  animation: momentSlot1 16s ease-in-out infinite;
   animation-delay: var(--delay, 0s);
 }
 
-.moments-column[data-column="0"] .moment-card-row2 {
-  animation: columnFlowReverse 12s linear infinite;
+.moments-column .moment-slot-2 {
+  animation: momentSlot2 16s ease-in-out infinite;
   animation-delay: var(--delay, 0s);
 }
 
-/* Column 1 (CAUSE) - 2 images × 3s = 6s view + 6s Row2 = 12s total cycle */
-.moments-column[data-column="1"] .moment-carousel-card {
-  animation: columnFlow 12s linear infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-.moments-column[data-column="1"] .moment-card-row2 {
-  animation: columnFlowReverse 12s linear infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-/* Column 2 (Social Service) - 4 images × 3s = 12s view + 12s Row2 = 24s total cycle */
-.moments-column[data-column="2"] .moment-carousel-card {
-  animation: columnFlow 24s linear infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-.moments-column[data-column="2"] .moment-card-row2 {
-  animation: columnFlowReverse 24s linear infinite;
-  animation-delay: var(--delay, 0s);
+.moments-column:hover .moment-slot-1,
+.moments-column:hover .moment-slot-2 {
+  animation-play-state: paused;
 }
 
 /* Carousel Cards (Social Service, CAUSE, SIT) */
@@ -1088,10 +1077,16 @@ body {
   position: absolute;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   opacity: 0;
   transition: opacity 0.5s ease;
+}
+
+.carousel-image.fit-contain,
+.moment-image.fit-contain {
+  object-fit: contain;
+  background: #0f172a;
 }
 
 .carousel-image.active {
@@ -1114,9 +1109,13 @@ body {
 .moment-image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   transition: transform 0.3s ease;
+}
+
+.moment-image.portrait-focus {
+  object-position: center 72%;
 }
 
 .moment-card:hover .moment-image,
@@ -1124,37 +1123,37 @@ body {
   transform: scale(1.05);
 }
 
-/* Overlay - appears on hover */
+/* Overlay - sleek bottom caption always legible, intensifies on hover */
 .moment-overlay {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 38%, transparent 72%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.5rem;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  padding: 1.25rem 1.25rem 2.2rem;
+  opacity: 1;
+  transition: background 0.3s ease;
   color: white;
 }
 
 .moment-card:hover .moment-overlay,
 .moment-carousel-card:hover .moment-overlay {
-  opacity: 1;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0.25) 100%);
 }
 
 .moment-overlay h3 {
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
   font-weight: 700;
 }
 
 .moment-overlay p {
-  font-size: 0.9rem;
-  color: var(--text-gray);
+  font-size: 0.85rem;
+  color: #cbd5e1;
 }
 
 .moment-link {
@@ -2001,12 +2000,13 @@ body {
     overflow: visible;
   }
 
-  .moments-column .moment-carousel-card,
-  .moments-column .moment-card-row2 {
+  .moments-column .moment-slot-1,
+  .moments-column .moment-slot-2 {
     position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
+    inset: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
     animation: none !important;
   }
 
@@ -2021,6 +2021,11 @@ body {
 
   .carousel-image,
   .moment-image {
+    object-fit: cover;
+  }
+
+  .carousel-image.fit-contain,
+  .moment-image.fit-contain {
     object-fit: contain;
   }
 
