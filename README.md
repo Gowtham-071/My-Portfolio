@@ -51,6 +51,7 @@ This portfolio is actively maintained and evolves with my career growth.
 - 👉 [DragBin Internship Experience Letter (PDF)](assets/DragBin_Chanchala_Sai_Gowtham.pdf)
 - 👉 [RampUp Infotech Experience Letter (PDF)](assets/Experience_Letter_Chanchala_Sai_Gowtham_Rampup.pdf)
 - 👉 [LucidML Completion Letter (PDF)](assets/Completion%20Letter_LucidML.pdf)
+- 👉 [Karnataka PGCET 2026 Scorecard (JPG)](assets/PGCET_2026_Scorecard.jpg)
 
 ---
 
