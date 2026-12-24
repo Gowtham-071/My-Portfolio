@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sai Gowtham | Infrastructure, QA & Data/AI Portfolio</title>
-  <link rel="stylesheet" href="./style.css?v=20261220">
+  <link rel="stylesheet" href="./style.css?v=20261224">
 </head>
 
 <body>
@@ -904,14 +904,22 @@
 
             <!-- Column 2 - Graduation & CAUSE 2025 -->
             <div class="moments-column" data-column="1" style="--delay: -5s">
-              <div class="moment-card moment-slot-1">
-                <img src="assets/Graduation_CMRU.jpg" alt="B.Tech CSE Graduation CMR University"
-                  class="moment-image portrait-focus">
+              <div class="moment-carousel-card moment-slot-1" data-carousel="graduation-cmru">
+                <div class="carousel-container">
+                  <img src="assets/Convocation_CMRU.jpg" alt="CMR University 11th Annual Convocation"
+                    class="carousel-image fit-contain active">
+                  <img src="assets/Graduation_CMRU.jpg" alt="B.Tech CSE Graduation CMR University"
+                    class="carousel-image portrait-focus">
+                </div>
                 <div class="moment-overlay">
                   <h3>🎓 B.Tech CSE Graduate</h3>
-                  <p>CMR University · SOET (2022–2026)</p>
+                  <p>CMR University · 11th Annual Convocation (2026)</p>
                 </div>
-                <a href="assets/Graduation_CMRU.jpg" target="_blank" class="moment-link"></a>
+                <div class="pagination-dots">
+                  <span class="dot active" onclick="switchCarousel('graduation-cmru', 0)"></span>
+                  <span class="dot" onclick="switchCarousel('graduation-cmru', 1)"></span>
+                </div>
+                <a href="assets/Convocation_CMRU.jpg" target="_blank" class="moment-link"></a>
               </div>
               <div class="moment-carousel-card moment-slot-2" data-carousel="cause-2025">
                 <div class="carousel-container">
@@ -1169,7 +1177,7 @@
     <p>&copy; 2026 Chanchala Sai Gowtham. Built with precision and continuous growth.</p>
   </footer>
 
-  <script src="./script.js?v=20261220"></script>
+  <script src="./script.js?v=20261224"></script>
 </body>
 
 </html>

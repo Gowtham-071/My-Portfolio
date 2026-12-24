@@ -260,6 +260,7 @@ window.addEventListener('scroll', () => {
 const carouselState = {
   'kyndryl-townhall': { current: 0, total: 4, interval: null, duration: 3000 },
   'kyndryl-join': { current: 0, total: 3, interval: null, duration: 3000 },
+  'graduation-cmru': { current: 0, total: 2, interval: null, duration: 3000 },
   'cause-2025': { current: 0, total: 2, interval: null, duration: 3000 },
   'sit-event': { current: 0, total: 3, interval: null, duration: 3000 },
   'social-service': { current: 0, total: 6, interval: null, duration: 3000 }
