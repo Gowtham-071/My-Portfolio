@@ -36,10 +36,10 @@ This portfolio is actively maintained and evolves with my career growth.
 
 ## Featured Highlights
 - **Infrastructure Specialist @ Kyndryl** (`Oct 2026 – Present`) — Enterprise IT infrastructure, cloud operations, and systems administration
-- **Cross-Platform QA @ Dragbin** (`Jun 2026 – Present`) — Web, Ubuntu (Linux), Windows, and Android testing
+- **Cross-Platform QA & Product @ DragBin** (`Jun – Oct 2026`) — Web, Ubuntu (Linux), Windows, and Android testing, UX flows, and video editor live feedback ([Experience Letter](assets/DragBin_Chanchala_Sai_Gowtham.pdf))
 - **Software QA Tester @ RampUp Infotech** (`Jun – Aug 2026`) — End-to-end QA across **Dawa**, **Mangalmai**, **Mcube**, and **Quedash** ([Download Sample QA Test Cases](assets/RampUp_QA_Sample_Test_Cases.xlsx))
 - **Multi-Modal Financial Document Forgery Detection** — Accepted at **IEEE ICDCA 2026** (`85.0%` accuracy, `0.926` AUC-ROC across `3,786` invoices)
-- **Real-Time System Monitoring Dashboard** — `Python`, `Streamlit`, `psutil`
+- **Real-Time System Monitoring Dashboard** — `Python`, `Streamlit`, `psutil`, `Pandas`
 - **ResQ – Disaster Analytics System** — First Runner-Up, **CAUSE 2025**
 - **B.Tech CSE, CMR University (`2022 – 2026`)** — `CGPA: 8.07` | **Karnataka PGCET 2026**: MBA Rank `927`, M.Tech Rank `3353`
 
@@ -48,6 +48,7 @@ This portfolio is actively maintained and evolves with my career growth.
 ## Resume & Verification Letters
 - 👉 [Download Resume (PDF)](assets/Chanchala_Sai_Gowtham.pdf)
 - 👉 [Download RampUp QA Sample Test Cases (XLSX)](assets/RampUp_QA_Sample_Test_Cases.xlsx)
+- 👉 [DragBin Internship Experience Letter (PDF)](assets/DragBin_Chanchala_Sai_Gowtham.pdf)
 - 👉 [RampUp Infotech Experience Letter (PDF)](assets/Experience_Letter_Chanchala_Sai_Gowtham_Rampup.pdf)
 - 👉 [LucidML Completion Letter (PDF)](assets/Completion%20Letter_LucidML.pdf)
 
@@ -60,4 +61,4 @@ This portfolio is actively maintained and evolves with my career growth.
 
 ---
 
-_This portfolio is current as of **16-12-2026**._
+_This portfolio is current as of **24-12-2026**._
