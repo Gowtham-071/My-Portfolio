@@ -1,172 +1,313 @@
-// ==================== 3D CANVAS GLOBE - FIXED ====================
-document.addEventListener('DOMContentLoaded', function() {
-  
-  const canvas = document.getElementById('skillGlobe');
-  if (!canvas) {
-    console.error('❌ Canvas element not found');
-    return;
-  }
-  
+// ==================== TECH GLOBE: EARTH + GLOWING NEURAL NETWORK ====================
+// The nodes are read from the skill tiles in index.html, so the globe always matches the page.
+document.addEventListener('DOMContentLoaded', function () {
+  const stage = document.getElementById('skillGlobe');
+  if (!stage) return;
+  const canvas = stage.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  const size = 500;
-  canvas.width = size;
-  canvas.height = size;
-  
-  console.log('✅ Canvas initialized:', size, 'x', size);
-  
-  // Technology & infrastructure badges for 3D globe
-  const badges = [
-    { name: 'Python', url: 'https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54' },
-    { name: 'Linux', url: 'https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black' },
-    { name: 'Playwright', url: 'https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white' },
-    { name: 'SQL', url: 'https://img.shields.io/badge/SQL-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white' },
-    { name: 'Git', url: 'https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white' },
-    { name: 'Docker', url: 'https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white' },
-    { name: 'GCP', url: 'https://img.shields.io/badge/GoogleCloud-4285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white' },
-    { name: 'Pandas', url: 'https://img.shields.io/badge/pandas-150458.svg?style=for-the-badge&logo=pandas&logoColor=white' },
-    { name: 'NumPy', url: 'https://img.shields.io/badge/numpy-013243.svg?style=for-the-badge&logo=numpy&logoColor=white' },
-    { name: 'TensorFlow', url: 'https://img.shields.io/badge/TensorFlow-FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white' },
-    { name: 'PyTorch', url: 'https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white' },
-    { name: 'Flask', url: 'https://img.shields.io/badge/flask-000.svg?style=for-the-badge&logo=flask&logoColor=white' },
-    { name: 'JavaScript', url: 'https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E' },
-    { name: 'HTML5', url: 'https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white' },
-    { name: 'CSS3', url: 'https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white' }
+  const TAU = Math.PI * 2;
+  const NODE_LIFT = 1.12;   // tech nodes float just above the surface
+  const CAMERA = 3.4;       // camera distance, in globe radii
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Simplified continent outlines as [lon, lat]
+  const LAND = [
+    [[-168,66],[-156,71],[-128,70],[-110,68],[-95,69],[-82,68],[-82,62],[-94,59],[-88,56],[-80,52],[-78,60],[-70,61],[-64,58],[-56,52],[-66,49],[-65,44],[-70,42],[-76,36],[-81,31],[-80,25],[-83,29],[-90,30],[-97,27],[-97,21],[-90,21],[-88,16],[-83,14],[-82,9],[-78,8],[-86,12],[-95,16],[-105,20],[-110,24],[-114,31],[-118,34],[-124,41],[-124,48],[-132,55],[-145,60],[-155,58],[-164,55],[-158,60],[-165,63]],
+    [[-54,82],[-25,83],[-18,76],[-23,70],[-40,65],[-44,60],[-51,64],[-55,70],[-68,76]],
+    [[-78,8],[-72,12],[-62,10],[-51,4],[-44,-2],[-35,-6],[-39,-14],[-41,-22],[-48,-26],[-54,-34],[-58,-38],[-65,-42],[-68,-50],[-69,-55],[-74,-52],[-74,-42],[-71,-30],[-70,-18],[-77,-12],[-81,-5],[-79,1]],
+    [[-6,36],[10,37],[11,33],[20,31],[32,31],[35,27],[39,18],[43,12],[51,12],[47,4],[40,-4],[40,-14],[35,-22],[32,-28],[26,-34],[18,-34],[14,-24],[12,-15],[13,-6],[9,1],[8,4],[-3,5],[-9,5],[-14,10],[-17,15],[-16,22],[-10,30]],
+    [[44,-16],[50,-15],[47,-25],[44,-23]],
+    [[-9,43],[-9,37],[-2,37],[3,43],[9,44],[15,38],[18,40],[13,45],[19,42],[23,37],[27,40],[36,37],[35,31],[43,13],[52,16],[59,22],[56,26],[50,30],[57,26],[67,25],[73,20],[77,8],[80,14],[87,21],[92,22],[95,16],[98,9],[103,1],[103,9],[105,9],[109,13],[107,20],[114,22],[121,28],[119,36],[122,39],[126,34],[129,37],[128,41],[140,50],[137,54],[150,59],[162,59],[157,51],[163,57],[178,63],[179,69],[160,70],[140,73],[110,76],[80,73],[68,68],[55,68],[42,66],[30,70],[18,69],[6,62],[6,58],[12,56],[18,60],[22,65],[24,60],[20,55],[9,54],[2,50],[-4,48],[-1,44]],
+    [[-5,50],[1,51],[-2,56],[-3,59],[-6,57],[-3,54]], [[-10,52],[-6,52],[-6,55],[-10,54]],
+    [[-24,65],[-14,65],[-18,63],[-22,64]], [[130,31],[135,34],[140,35],[142,40],[145,44],[141,45],[139,38],[132,35]],
+    [[80,9],[82,7],[80,6]], [[95,5],[104,-2],[106,-6],[101,-2]], [[105,-6],[114,-7],[114,-9],[107,-8]],
+    [[109,1],[117,7],[119,5],[116,-4],[110,-3]], [[119,1],[125,1],[121,-1],[123,-5],[120,-5]],
+    [[120,18],[122,18],[126,8],[122,7]], [[131,-1],[141,-3],[150,-10],[143,-9],[138,-8]],
+    [[114,-22],[122,-18],[130,-12],[136,-12],[140,-17],[142,-11],[146,-19],[153,-26],[150,-37],[141,-38],[136,-34],[130,-32],[116,-35]],
+    [[145,-41],[148,-41],[147,-43]], [[173,-35],[178,-38],[174,-41],[167,-46],[172,-41]]
   ];
-  
-  const icons = [];
-  const loadedImages = [];
-  const radius = 180;
-  let rotationX = 0.1;
-  let rotationY = 0;
-  let autoRotate = true;
-  let imagesLoaded = 0;
-  
-  // Load badge images
-  badges.forEach((badge, index) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      loadedImages[index] = img;
-      imagesLoaded++;
-      console.log(`✅ Image loaded: ${badge.name} (${imagesLoaded}/${badges.length})`);
-    };
-    img.onerror = () => {
-      console.error(`❌ Failed to load: ${badge.name}`);
-    };
-    img.src = badge.url;
-    
-    // Calculate 3D position using Fibonacci sphere
-    const offset = 2 / badges.length;
-    const increment = Math.PI * (3 - Math.sqrt(5));
-    
-    const y = index * offset - 1 + offset / 2;
-    const r = Math.sqrt(1 - y * y);
-    const phi = index * increment;
-    
-    const x = Math.cos(phi) * r;
-    const z = Math.sin(phi) * r;
-    
-    icons.push({
-      x: x * radius,
-      y: y * radius,
-      z: z * radius,
-      index: index
+
+  function isLand(lon, lat) {
+    if (lat < -72) return true;
+    // Caspian and Black Sea
+    if ((lon > 48 && lon < 53 && lat > 37 && lat < 46) || (lon > 29 && lon < 40 && lat > 42 && lat < 46)) return false;
+    return LAND.some(poly => {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [xi, yi] = poly[i], [xj, yj] = poly[j];
+        if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
     });
-  });
-  
-  // Animation loop
-  function animate() {
-    ctx.clearRect(0, 0, size, size);
-    
-    if (autoRotate) {
-      rotationY += 0.005;
-    }
-    
-    // Sort by Z for proper layering
-    const sorted = icons.map((icon, i) => {
-      const cosX = Math.cos(rotationX);
-      const sinX = Math.sin(rotationX);
-      const cosY = Math.cos(rotationY);
-      const sinY = Math.sin(rotationY);
-      
-      // Rotate around Y axis
-      const rotatedX = icon.x * cosY - icon.z * sinY;
-      const rotatedZ = icon.x * sinY + icon.z * cosY;
-      
-      // Rotate around X axis
-      const rotatedY = icon.y * cosX - rotatedZ * sinX;
-      const finalZ = icon.y * sinX + rotatedZ * cosX;
-      
-      return { ...icon, rotatedX, rotatedY, finalZ };
-    }).sort((a, b) => a.finalZ - b.finalZ);
-    
-    // Render icons
-    sorted.forEach(icon => {
-      const img = loadedImages[icon.index];
-      if (!img) return;
-      
-      const scale = 500 / (500 + icon.finalZ);
-      const x2d = icon.rotatedX * scale + size / 2;
-      const y2d = icon.rotatedY * scale + size / 2;
-      
-      const iconSize = 60 * scale;
-      const opacity = Math.max(0.3, Math.min(1, (icon.finalZ + radius * 1.5) / (radius * 2)));
-      
-      ctx.save();
-      ctx.globalAlpha = opacity;
-      ctx.drawImage(img, x2d - iconSize / 2, y2d - iconSize / 2, iconSize, iconSize);
-      ctx.restore();
-    });
-    
-    requestAnimationFrame(animate);
   }
-  
-  // Start animation after small delay to ensure images load
-  setTimeout(() => {
-    console.log('🎬 Starting animation...');
-    animate();
-  }, 500);
-  
-  // Interaction
-  canvas.addEventListener('mouseenter', () => {
-    autoRotate = false;
+
+  function sphere(n) {
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    return Array.from({ length: n }, (_, i) => {
+      const y = 1 - (2 * i + 1) / n;
+      const r = Math.sqrt(1 - y * y);
+      return [Math.cos(golden * i) * r, y, Math.sin(golden * i) * r];
+    });
+  }
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+  // x = east at lon 0 facing the viewer, y = north, z = towards the viewer
+  const land = sphere(5200).filter(p =>
+    isLand(Math.atan2(p[0], p[2]) * 180 / Math.PI, Math.asin(p[1]) * 180 / Math.PI));
+
+  // ---- Nodes: one per skill tile, plus small unlabelled neurons between them ----
+  const tiles = [...document.querySelectorAll('.skills-section .skill-icon')];
+  const nodes = sphere(tiles.length).map((pos, i) => {
+    const el = document.createElement('div');
+    el.className = 'globe-node';
+    const img = tiles[i].querySelector('img').cloneNode();
+    img.alt = '';
+    img.draggable = false;
+    const label = document.createElement('span');
+    label.textContent = tiles[i].title;
+    el.append(img, label);
+    stage.appendChild(el);
+    return { pos, el };
   });
-  
-  canvas.addEventListener('mouseleave', () => {
-    autoRotate = true;
+  const techCount = nodes.length;
+  sphere(52).forEach(pos => {
+    if (nodes.slice(0, techCount).every(n => dot(n.pos, pos) < 0.96)) nodes.push({ pos });
   });
-  
-  let isDragging = false;
-  let lastX, lastY;
-  
-  canvas.addEventListener('mousedown', (e) => {
-    isDragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    autoRotate = false;
-  });
-  
-  document.addEventListener('mousemove', (e) => {
-    if (!isDragging) return;
-    
-    const deltaX = e.clientX - lastX;
-    const deltaY = e.clientY - lastY;
-    
-    rotationY += deltaX * 0.01;
-    rotationX += deltaY * 0.01;
-    
-    lastX = e.clientX;
-    lastY = e.clientY;
-  });
-  
-  document.addEventListener('mouseup', () => {
-    if (isDragging) {
-      isDragging = false;
-      setTimeout(() => {
-        autoRotate = true;
-      }, 1000);
+
+  // ---- Edges: each node links to its nearest neighbours along the globe's curve ----
+  const edges = [];
+  const seen = new Set();
+  function link(a, b) {
+    const key = Math.min(a, b) + '-' + Math.max(a, b);
+    if (a === b || seen.has(key)) return;
+    seen.add(key);
+    const A = nodes[a].pos, B = nodes[b].pos;
+    const angle = Math.acos(Math.max(-1, Math.min(1, dot(A, B))));
+    const steps = Math.max(5, Math.ceil(angle * 14));
+    const points = [];
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps;
+      const k1 = Math.sin((1 - t) * angle) / Math.sin(angle), k2 = Math.sin(t * angle) / Math.sin(angle);
+      const lift = NODE_LIFT + Math.sin(Math.PI * t) * angle * 0.05;
+      points.push(A.map((v, i) => (v * k1 + B[i] * k2) * lift));
     }
+    edges.push({ a, b, points, main: a < techCount && b < techCount });
+  }
+  function linkNearest(from, limit, count) {
+    nodes.slice(0, limit).map((n, i) => [i, dot(n.pos, nodes[from].pos)])
+      .filter(([i]) => i !== from).sort((p, q) => q[1] - p[1])
+      .slice(0, count).forEach(([i]) => link(from, i));
+  }
+  for (let i = 0; i < techCount; i++) linkNearest(i, techCount, 4);
+  for (let i = techCount; i < nodes.length; i++) linkNearest(i, nodes.length, 3);
+
+  const pulses = Array.from({ length: 20 }, () => ({ edge: 0, t: 1, speed: 0, forward: true }));
+  function resetPulse(p) {
+    p.edge = Math.floor(Math.random() * edges.length);
+    p.speed = 0.35 + Math.random() * 0.45;
+    p.forward = Math.random() > 0.5;
+  }
+  pulses.forEach(p => { resetPulse(p); p.t = Math.random(); });
+
+  // ---- View ----
+  let size = 0, cx = 0, R = 0;
+  let spin = -78 * Math.PI / 180;   // start with India facing the viewer
+  let tilt = 0.32;
+  let velocity = 0;
+  let active = -1;
+  let drag = null;
+  let visible = false, frame = 0, last = 0;
+  let cosS, sinS, cosT, sinT;
+
+  function project(p) {
+    const x = p[0] * cosS + p[2] * sinS;
+    const z0 = p[2] * cosS - p[0] * sinS;
+    const y = p[1] * cosT - z0 * sinT;
+    const z = p[1] * sinT + z0 * cosT;
+    const k = CAMERA / (CAMERA - z);
+    return { x: cx + x * R * k, y: cx - y * R * k, z, k };
+  }
+
+  function glow(x, y, r, color, alpha) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${color},${alpha})`);
+    g.addColorStop(1, `rgba(${color},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  function drawEdges(front) {
+    edges.forEach(e => {
+      const lit = active >= 0 && (e.a === active || e.b === active);
+      const pts = e.projected;
+      const depth = (pts[0].z + pts[pts.length - 1].z) / 2;
+      if ((depth >= 0) !== front) return;
+      const strength = (front ? 0.3 + 0.7 * Math.min(1, depth) : 0.13) * (e.main ? 1 : 0.5) * (lit ? 1.7 : 1);
+      ctx.beginPath();
+      pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      if (front) {
+        // Wide faint strokes under a thin bright one read as glow, far cheaper than shadowBlur
+        ctx.strokeStyle = `rgba(14,165,233,${0.13 * strength})`;
+        ctx.lineWidth = 9;
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(56,189,248,${0.3 * strength})`;
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+      }
+      ctx.strokeStyle = `rgba(165,228,255,${Math.min(1, 0.85 * strength)})`;
+      ctx.lineWidth = lit ? 1.8 : 1.1;
+      ctx.stroke();
+    });
+  }
+
+  function draw() {
+    cosS = Math.cos(spin); sinS = Math.sin(spin); cosT = Math.cos(tilt); sinT = Math.sin(tilt);
+    ctx.clearRect(0, 0, size, size);
+    edges.forEach(e => { e.projected = e.points.map(project); });
+
+    ctx.globalCompositeOperation = 'lighter';
+    drawEdges(false);
+    ctx.globalCompositeOperation = 'source-over';
+
+    // Planet body, with a lit upper-left and an atmosphere rim
+    const edgeR = R * CAMERA / Math.sqrt(CAMERA * CAMERA - 1);
+    const halo = ctx.createRadialGradient(cx, cx, edgeR * 0.96, cx, cx, edgeR * 1.24);
+    halo.addColorStop(0, 'rgba(14,165,233,0.42)');
+    halo.addColorStop(0.35, 'rgba(14,165,233,0.12)');
+    halo.addColorStop(1, 'rgba(14,165,233,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(cx, cx, edgeR * 1.24, 0, TAU); ctx.fill();
+
+    const body = ctx.createRadialGradient(cx - R * 0.4, cx - R * 0.45, R * 0.1, cx, cx, edgeR);
+    body.addColorStop(0, 'rgba(16,62,98,0.90)');
+    body.addColorStop(0.6, 'rgba(7,26,46,0.90)');
+    body.addColorStop(1, 'rgba(4,16,31,0.88)');
+    ctx.fillStyle = body;
+    ctx.beginPath(); ctx.arc(cx, cx, edgeR, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(125,211,252,0.55)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Continents, facing side only
+    const dotSize = R * 0.0125;
+    for (const p of land) {
+      const q = project(p);
+      if (q.z < 1 / CAMERA) continue;
+      ctx.fillStyle = `rgba(56,189,248,${0.16 + 0.5 * q.z})`;
+      ctx.fillRect(q.x - dotSize / 2, q.y - dotSize / 2, dotSize, dotSize);
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    drawEdges(true);
+
+    nodes.forEach((n, i) => {
+      const q = project(n.pos.map(v => v * NODE_LIFT));
+      const front = Math.max(0, Math.min(1, (q.z + 0.25) / 0.8));
+      if (!n.el) {
+        if (q.z > 0) {
+          glow(q.x, q.y, 9 * q.k, '56,189,248', 0.65 * front);
+          ctx.fillStyle = `rgba(224,247,255,${front})`;
+          ctx.beginPath(); ctx.arc(q.x, q.y, 1.7 * q.k, 0, TAU); ctx.fill();
+        }
+        return;
+      }
+      if (q.z > 0) glow(q.x, q.y, R * 0.24 * q.k, '14,165,233', (i === active ? 0.9 : 0.5) * front);
+      const scale = q.k * (0.62 + 0.3 * front) * (i === active ? 1.15 : 1);
+      n.el.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-50%) scale(${scale})`;
+      n.el.style.opacity = 0.12 + 0.88 * front;
+      n.el.style.zIndex = Math.round((q.z + 2) * 100);
+      n.el.style.setProperty('--label', Math.max(0, Math.min(1, (q.z - 0.15) / 0.3)));
+      n.el.classList.toggle('active', i === active);
+    });
+
+    pulses.forEach(p => {
+      const pts = edges[p.edge].projected;
+      for (let tail = 0; tail < 5; tail++) {
+        const t = p.t - tail * 0.045;
+        if (t < 0) break;
+        const f = Math.min((p.forward ? t : 1 - t) * (pts.length - 1), pts.length - 1.001);
+        const i = Math.floor(f), m = f - i, a = pts[i], b = pts[i + 1];
+        if (a.z < 0.05) continue;
+        glow(a.x + (b.x - a.x) * m, a.y + (b.y - a.y) * m, tail ? 4 : 8, '150,225,255', 0.75 * (1 - tail / 5));
+      }
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!drag) {
+      spin += ((active >= 0 ? 0.03 : 0.16) + velocity) * dt;
+      velocity *= Math.exp(-2.5 * dt);
+      tilt += (0.32 - tilt) * Math.min(1, dt * 0.8);
+    }
+    pulses.forEach(p => {
+      p.t += p.speed * dt;
+      if (p.t > 1) { resetPulse(p); p.t = 0; }
+    });
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function update() {
+    cancelAnimationFrame(frame);
+    if (!size) return;
+    if (visible && !reduceMotion) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    } else {
+      draw();
+    }
+  }
+
+  new ResizeObserver(() => {
+    size = stage.clientWidth;
+    if (!size) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = canvas.height = Math.round(size * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = size / 2;
+    R = size * 0.335;
+    update();
+  }).observe(stage);
+
+  // Only animate while the globe is on screen
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(stage);
+
+  // ---- Interaction: drag to spin, hover a node or a skill tile to light its links ----
+  function setActive(i) {
+    active = i;
+    if (reduceMotion && size) draw();
+  }
+  nodes.slice(0, techCount).forEach((n, i) => {
+    [n.el, tiles[i]].forEach(el => {
+      el.addEventListener('pointerenter', () => setActive(i));
+      el.addEventListener('pointerleave', () => setActive(-1));
+    });
   });
+
+  stage.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, y: e.clientY, time: e.timeStamp };
+    velocity = 0;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = (e.clientX - drag.x) / R;
+    velocity = dx / Math.max(0.008, (e.timeStamp - drag.time) / 1000);
+    velocity = Math.max(-4, Math.min(4, velocity));
+    spin += dx;
+    tilt = Math.max(-1.2, Math.min(1.2, tilt + (e.clientY - drag.y) / R));
+    drag = { x: e.clientX, y: e.clientY, time: e.timeStamp };
+    if (reduceMotion) draw();
+  });
+  const endDrag = () => { drag = null; };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
 });
 
 // ==================== CGPA COUNTER ANIMATION - FIXED ====================
