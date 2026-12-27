@@ -483,7 +483,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 console.log('🚀 Portfolio fully loaded!');
 console.log('✨ Features: 3D Globe, CGPA Animation, Accordion Timeline, Scrollable Certifications');
-console.log('📧 Contact form emails sent to: saigowtham712@gmail.com via FormSubmit');
+console.log('📧 Contact form emails sent to: saigowtham712@gmail.com via Web3Forms');
 
 // ==================== INTERACTIVE QA SAMPLE PREVIEW MODAL ====================
 const qaSampleData = {
@@ -645,9 +645,10 @@ function closeMobileMenu() {
 
 // ==================== CONTACT: TABLET CHAT ====================
 // Asks for a name first, then what the message is about, one question at a time, then an email.
-// Nothing is sent until the visitor confirms; FormSubmit then emails it.
+// Nothing is sent until the visitor confirms; Web3Forms then emails it.
 document.addEventListener('DOMContentLoaded', function () {
   const EMAIL = 'saigowtham712@gmail.com';
+  const ACCESS_KEY = '7e84cbf5-613f-45e9-84d3-dda02d3f7823';   // public by design: it can only send mail to my inbox
   const log = document.getElementById('chatLog');
   const form = document.getElementById('chatForm');
   const input = document.getElementById('chatInput');
@@ -1065,21 +1066,25 @@ document.addEventListener('DOMContentLoaded', function () {
     showChips([]);
     const status = add('chat-status', 'Sending…');
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      // Sent as a normal form, so the browser needs no extra check before it
+      const body = new FormData();
+      const fields = {
+        access_key: ACCESS_KEY,
+        subject: `Portfolio: ${draft.topic} from ${visitor.name || 'a visitor'}`,
+        from_name: 'Portfolio Chat',
+        name: visitor.name || 'Not given',
+        email: visitor.email,
+        topic: draft.topic,
+        about: draft.about || 'Not specified',
+        message: messageText(),
+        botcheck: form.elements.botcheck.value   // hidden field that only bots fill in
+      };
+      Object.entries(fields).forEach(([key, value]) => { if (value) body.append(key, value); });
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,   // don't leave "Sending…" up forever
-        body: JSON.stringify({
-          name: visitor.name || 'Not given',
-          email: visitor.email || undefined,
-          topic: draft.topic,
-          about: draft.about || 'Not specified',
-          message: messageText(),
-          _subject: `Portfolio: ${draft.topic} from ${visitor.name || 'a visitor'}`,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: form.elements._honey.value
-        })
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout ? AbortSignal.timeout(45000) : undefined,   // don't leave "Sending…" up forever
+        body
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
@@ -1090,8 +1095,11 @@ document.addEventListener('DOMContentLoaded', function () {
       starters();
     } catch (error) {
       console.warn('Contact message not sent:', error.message);
-      status.textContent = 'Not sent';
-      await reply("Sorry, that didn't go through. Your message is still here, so you can try again or send it from your email app.");
+      const slow = error.name === 'TimeoutError' || error.name === 'AbortError';
+      status.textContent = slow ? 'Not confirmed' : 'Not sent';
+      await reply(slow
+        ? "This is taking longer than usual. It may have reached me already. To be sure, you can send it from your email app or try again."
+        : "Sorry, that didn't go through. Your message is still here, so you can try again or send it from your email app.");
       showChips([
         { label: 'Try again', primary: true, yes: true, silent: true, action: send },
         { label: 'Open email app', silent: true, action: () => {

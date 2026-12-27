@@ -62,7 +62,7 @@ The full list of roles is on the [live site](https://gowtham-071.github.io/My-Po
 ---
 
 ## Built With
-HTML5, CSS3 and vanilla JavaScript, with no framework or build step. The globe uses the Canvas API, contact messages go through FormSubmit, and the site is hosted on GitHub Pages.
+HTML5, CSS3 and vanilla JavaScript, with no framework or build step. The globe uses the Canvas API, contact messages go through Web3Forms, and the site is hosted on GitHub Pages.
 
 ### Run it locally
 ```bash
