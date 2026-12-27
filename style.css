@@ -1304,7 +1304,7 @@ body {
     transform: translateX(0);
   }
   100% {
-    transform: translateX(calc(-350px * 7 - 14rem));
+    transform: translateX(calc(-350px * 8 - 16rem));
   }
 }
 
@@ -1314,6 +1314,12 @@ body {
 
 .cert-carousel.scrolling {
   animation-play-state: paused;
+}
+
+.cert-link {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
 }
 
 .cert-img {
@@ -1981,7 +1987,7 @@ body {
       transform: translateX(0);
     }
     100% {
-      transform: translateX(calc(-250px * 7 - 7rem));
+      transform: translateX(calc(-250px * 8 - 8rem));
     }
   }
 
