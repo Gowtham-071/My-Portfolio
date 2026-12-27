@@ -316,7 +316,16 @@ window.addEventListener('load', function() {
   
   const counters = document.querySelectorAll('.count-up');
   
-  counters.forEach(counter => {
+  // Count up only once a number is on screen, so the effect is seen next to its label
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(entry => entry.isIntersecting).forEach(entry => {
+      observer.unobserve(entry.target);
+      startCounter(entry.target);
+    });
+  }, { threshold: 1 });
+  counters.forEach(counter => observer.observe(counter));
+  
+  function startCounter(counter) {
     const target = parseFloat(counter.dataset.target);
     const suffix = counter.dataset.suffix || '';
     const isDecimal = !Number.isInteger(target);
@@ -351,7 +360,7 @@ window.addEventListener('load', function() {
     }
     
     requestAnimationFrame(updateCounter);
-  });
+  }
   
   console.log('✅ Counter animations started!');
 });
@@ -378,7 +387,9 @@ function toggleTimeline(header) {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
     e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
+    const id = this.getAttribute('href');
+    if (id === '#') return window.scrollTo({ top: 0, behavior: 'smooth' });
+    const target = document.querySelector(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -426,6 +437,15 @@ function switchCarousel(carouselName, imageIndex) {
     dot.classList.toggle('active', i === imageIndex);
   });
 
+  // Photos with their own data-link override the card's default link while they are showing
+  const link = card.querySelector('.moment-link');
+  if (link) {
+    link.dataset.href = link.dataset.href || link.getAttribute('href');
+    link.dataset.label = link.dataset.label || link.getAttribute('aria-label');
+    link.href = images[imageIndex].dataset.link || link.dataset.href;
+    link.setAttribute('aria-label', images[imageIndex].dataset.linkLabel || link.dataset.label);
+  }
+
   // Reset auto-rotation interval with proper timing
   clearInterval(carouselState[carouselName].interval);
   carouselState[carouselName].interval = setInterval(() => {
@@ -448,67 +468,17 @@ function initializeCarousels() {
 // Start carousels when page loads
 document.addEventListener('DOMContentLoaded', initializeCarousels);
 
-// ==================== SCROLLABLE CERTIFICATIONS CAROUSEL ====================
-document.addEventListener('DOMContentLoaded', function() {
-  const certWrapper = document.querySelector('.cert-carousel-wrapper');
-  const certCarousel = document.querySelector('.cert-carousel');
-  
-  if (!certWrapper || !certCarousel) return;
-  
-  let scrollPosition = 0;
-  let isScrolling = false;
-  let scrollTimeout;
-  
-  // Handle mouse wheel scroll
-  certWrapper.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    
-    // Mark as scrolling
-    isScrolling = true;
-    certCarousel.classList.add('scrolling');
-    
-    // Scroll horizontally
-    const scrollSpeed = 2;
-    scrollPosition -= e.deltaY * scrollSpeed;
-    
-    // Get carousel width and wrapper width
-    const carouselWidth = certCarousel.scrollWidth;
-    const wrapperWidth = certWrapper.offsetWidth;
-    const maxScroll = -(carouselWidth - wrapperWidth);
-    
-    // Clamp scroll position
-    scrollPosition = Math.max(maxScroll, Math.min(0, scrollPosition));
-    
-    // Apply transform
-    certCarousel.style.transform = `translateX(${scrollPosition}px)`;
-    
-    // Clear previous timeout
-    clearTimeout(scrollTimeout);
-    
-    // Resume auto-scroll after 2 seconds of no scrolling
-    scrollTimeout = setTimeout(() => {
-      isScrolling = false;
-      certCarousel.classList.remove('scrolling');
-      certCarousel.style.transform = '';
-      scrollPosition = 0;
-    }, 2000);
-  });
-  
-  // Pause animation on hover
-  certWrapper.addEventListener('mouseenter', () => {
-    if (!isScrolling) {
-      certCarousel.style.animationPlayState = 'paused';
-    }
-  });
-  
-  // Resume animation on leave (if not scrolling)
-  certWrapper.addEventListener('mouseleave', () => {
-    if (!isScrolling) {
-      certCarousel.style.animationPlayState = 'running';
-      certCarousel.style.transform = '';
-      scrollPosition = 0;
-    }
-  });
+// ==================== CERTIFICATIONS CAROUSEL ====================
+// The strip slides (and pauses on hover) in CSS. Load all its images shortly before it
+// comes into view, so none of them slide in blank.
+document.addEventListener('DOMContentLoaded', function () {
+  const strip = document.querySelector('.cert-carousel');
+  if (!strip) return;
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    strip.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+  }, { rootMargin: '1000px' }).observe(strip);
 });
 
 console.log('🚀 Portfolio fully loaded!');
@@ -673,17 +643,494 @@ function closeMobileMenu() {
   btn.setAttribute('aria-expanded', 'false');
 }
 
-// ==================== CONTACT QUICK TOPICS & COPY EMAIL ====================
-function selectContactTopic(chip, subjectText) {
-  const subjectInput = document.getElementById('contactSubject');
-  if (subjectInput) {
-    subjectInput.value = subjectText;
-    subjectInput.focus();
+// ==================== CONTACT: TABLET CHAT ====================
+// Asks for a name first, then what the message is about, one question at a time, then an email.
+// Nothing is sent until the visitor confirms; FormSubmit then emails it.
+document.addEventListener('DOMContentLoaded', function () {
+  const EMAIL = 'saigowtham712@gmail.com';
+  const log = document.getElementById('chatLog');
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+  const chips = document.getElementById('chatChips');
+  if (!log || !form || !input || !chips) return;
+
+  const sendButton = form.querySelector('button');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const visitor = { name: '', email: '' };
+  let draft = newDraft();
+  let step = 'name';       // name -> message -> about -> detail -> email -> confirm
+  let busy = false;
+  let nameTries = 0;
+  let shown = [];          // the buttons on screen, so typing one works like tapping it
+
+  function newDraft() {
+    return { topic: 'Message', about: '', intro: '', lines: [], questions: [], current: null, nudged: false, extending: false };
   }
-  document.querySelectorAll('.topic-chip').forEach(btn => {
-    btn.classList.toggle('active', btn === chip);
+
+  // Each question is asked on its own. A label marks the answer in the email I receive.
+  const intents = {
+    hi: {
+      starter: '👋 Just saying hi',
+      topic: 'Hello',
+      ask: "It's good to have you here{name}. What brought you by?",
+      options: ['Found you on LinkedIn', 'Looking at your projects', 'Hiring or work', 'Just exploring'],
+      questions: [{ ask: "Enjoy looking around! Is there anything you'd like to tell me or ask?", skip: 'No, just hi' }],
+      byOption: {
+        'Found you on LinkedIn': [{ ask: "Thanks for clicking through! Is there anything you'd like to ask me?", skip: 'No, just hi' }],
+        'Looking at your projects': [
+          { ask: "I'm glad to hear that. Which one caught your eye?", label: 'Project', short: true, skip: 'Just browsing' },
+          { ask: 'Good pick. What would you like to know about it?', skip: 'Nothing for now' }
+        ]
+      },
+      next: { 'Hiring or work': 'work' }
+    },
+    question: {
+      starter: 'Ask a question',
+      topic: 'Question',
+      ask: "Of course{name}. What's it about?",
+      options: ['Your projects', 'Infrastructure or cloud', 'Software testing', 'Career or studies', 'Something else'],
+      questions: [{ ask: 'Got it. What would you like to know?' }]
+    },
+    idea: {
+      starter: 'Share an idea',
+      topic: 'Idea',
+      ask: "I'd love to hear it{name}. What kind of idea is it?",
+      options: ['Something to build together', 'An improvement to a project', 'Something else'],
+      questions: [
+        { ask: "Sounds interesting. What's the idea?" },
+        { ask: 'I see. What problem would it solve?', label: 'Problem it solves', skip: 'Not sure yet' }
+      ]
+    },
+    feedback: {
+      starter: 'Feedback on this site',
+      topic: 'Site feedback',
+      ask: 'Thank you{name}, that really helps. What is it about?',
+      options: ["Something isn't working", 'Design', 'Content', 'Something I liked'],
+      questions: [{ ask: 'Okay. What did you notice?' }],
+      byOption: {
+        "Something isn't working": [
+          { ask: 'Sorry about that. What went wrong?' },
+          { ask: 'Thanks, noted. Were you on a phone or a computer?', label: 'Device', short: true, options: ['Phone', 'Computer'] }
+        ],
+        'Something I liked': [{ ask: "That's great to hear! What did you like?", short: true }]
+      }
+    },
+    work: {
+      topic: 'Hiring or work',
+      ask: "Great{name}, I'd like to hear about it. What kind of work is it?",
+      options: ['Full-time role', 'Freelance or contract', 'Collaboration'],
+      questions: [
+        { ask: 'Sounds good. Could you tell me what the work involves?' },
+        { ask: 'Thanks, that helps. Which company or team is it for?', label: 'Company or team', short: true, skip: "I'd rather say later" }
+      ]
+    }
+  };
+  let intent = null;
+
+  const prompts = {
+    name: { placeholder: 'Your name', inputmode: 'text', autocomplete: 'name' },
+    message: { placeholder: 'Type a message', inputmode: 'text', autocomplete: 'off' },
+    about: { placeholder: 'Pick one or type your own', inputmode: 'text', autocomplete: 'off' },
+    detail: { placeholder: 'Type your answer', inputmode: 'text', autocomplete: 'off' },
+    email: { placeholder: 'you@example.com', inputmode: 'email', autocomplete: 'email' },
+    confirm: { placeholder: 'Add something else', inputmode: 'text', autocomplete: 'off' }
+  };
+
+  // Compare what people type without caring about capitals, punctuation or emoji
+  const plain = text => text.toLowerCase().replace(/['’]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+  const words = text => text.split(/\s+/).filter(Boolean).length;
+  const isYes = text => /^(y|yes|yeah|yep|yup|ok|okay|sure|correct|looks good|go ahead|send|retry)( (yes|please|send|it|sure|go ahead))*$/.test(plain(text));
+  const isNo = text => /^(no|nope|nah|none|nothing|skip|not now|not really|thats all|thats it)( (no|it|this|thanks|thank you|else|for now))*$/.test(plain(text));
+  const isThanks = text => /^(thanks|thank you|thankyou|thx|bye|goodbye)( (so much|a lot|sai|bye))*$/.test(plain(text));
+  const isGreeting = text => /^((hi+|hey+|hello+|hola|namaste|namaskaram|vanakkam|yo|greetings|good (morning|afternoon|evening|day))( (there|sai|gowtham|sai gowtham))?( how are you( doing)?( today)?)?|how are you( doing)?( today)?)$/.test(plain(text));
+  const isBrief = text => text.length < 25 && words(text) < 4;
+  const isTopic = text => text.length < 50 && words(text) < 5;
+  const isUnclear = text => isBrief(text) || /([\p{L}])\1{4,}/iu.test(text);
+  const withName = text => text.replace('{name}', () => visitor.name ? `, ${visitor.name}` : '');
+
+  // "I have a question" says which starter they want, but isn't the message itself
+  function namedIntent(text) {
+    const [, word] = plain(text).match(/^(?:i have |ive got |ive |got |a |an |one |quick |some )*(question|doubt|idea|suggestion|feedback|hiring|job|work|internship)s?(?: for you)?$/) || [];
+    return { question: intents.question, doubt: intents.question, idea: intents.idea, suggestion: intents.idea, feedback: intents.feedback }[word] || (word && intents.work);
+  }
+
+  // Finds the address inside "my email is ram@example.com, thanks"
+  function findEmail(text) {
+    const [found = ''] = text.match(/[^\s@<>(),;:"]+@[^\s@<>(),;:"]+/) || [];
+    const email = found.replace(/[.!?'’]+$/, '');
+    return /^[^\s@]+@([\p{L}\p{N}]+(-+[\p{L}\p{N}]+)*\.)+\p{L}{2,}$/u.test(email) ? email : '';
+  }
+
+  // Common slips such as gmial.com or .con; returns '' when the address looks fine
+  function fixEmail(email) {
+    const [user, domain] = email.split('@');
+    const fixed = domain.toLowerCase()
+      .replace(/\.(con|cmo|vom)$/, '.com')
+      .replace(/^(gmial|gmai|gamil|gmal|gnail|gmil|gmaill)\.com$/, 'gmail.com')
+      .replace(/^gmail\.(co|cm|om)$/, 'gmail.com')
+      .replace(/^(hotmial|hotmai|hotmal)\.com$/, 'hotmail.com')
+      .replace(/^(outlok|outloo|outlokk)\.com$/, 'outlook.com')
+      .replace(/^(yaho|yahooo|yhaoo)\.com$/, 'yahoo.com');
+    return fixed === domain.toLowerCase() ? '' : `${user}@${fixed}`;
+  }
+
+  // "hi, I'm ram" -> "Ram"; returns name '' when the text reads like a message instead of a name.
+  // extra is true when they said more than their name, so the rest can be kept.
+  function parseName(text) {
+    const none = { name: '', extra: false };
+    const start = text.replace(/\s+/g, ' ').trim().replace(/^(hi+|hey+|hello+)\b[\s,!.]*/i, '');
+    let name = start.replace(/^(i am|i['’]?m|(my )?name(['’]?s| is)?:?|this is|it['’]?s|call me|you can call me)\s+/i, '');
+    const introduced = name !== start;
+    name = name.replace(/\s+here[\s.,!]*$/i, '');
+    const whole = name;
+    if (introduced) name = name.split(/[,;!?]|\.\s+(?=(?:i|we|my)\b)|\s+(?:and|from|at)\s/i)[0];
+    const extra = name !== whole && /\p{L}/u.test(whole.slice(name.length));
+    name = name.replace(/[\s.,!]+$/, '');
+    if (!/\p{L}/u.test(name) || /[?@]|https?:/.test(name) || name.length > 40 || words(name) > 4) return none;
+    const list = plain(name).split(' ');
+    const sentence = /^(the|is|are|am|was|what|whats|how|why|when|where|could|would|should|does|you|your|we|about|for|from|in|to|need|want|looking|interested|trying|working|hiring|just|not|help)$/;
+    const filler = /^(good|great|fine|cool|nice|ok|okay|yes|yeah|no|thanks|thank|test|testing|morning|afternoon|evening|sure|nothing|none|anonymous|asdf|qwerty)$/;
+    if (/^a\s/.test(name) || list.some(word => sentence.test(word)) || list.every(word => filler.test(word))) return none;
+    return { name: name === name.toLowerCase() ? name.replace(/(^|\s)\p{L}/gu, letter => letter.toUpperCase()) : name, extra };
+  }
+
+  function setStep(next) {
+    step = next;
+    const p = prompts[next];
+    input.placeholder = p.placeholder;
+    input.setAttribute('aria-label', p.placeholder);
+    input.setAttribute('inputmode', p.inputmode);
+    input.setAttribute('autocomplete', p.autocomplete);
+    input.setAttribute('autocapitalize', next === 'email' ? 'none' : 'sentences');
+  }
+
+  function setBusy(value) {
+    busy = value;
+    sendButton.disabled = value;
+  }
+
+  function add(className, text) {
+    const el = document.createElement('p');
+    el.className = className;
+    el.textContent = text;   // textContent keeps anything a visitor types as plain text
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  async function reply(text) {
+    const dots = add('chat-bubble from-sai chat-typing', '');
+    dots.setAttribute('aria-hidden', 'true');
+    dots.append(...[0, 1, 2].map(() => document.createElement('i')));
+    log.scrollTop = log.scrollHeight;
+    await new Promise(done => setTimeout(done, calm ? 0 : 450 + Math.min(500, text.length * 8)));
+    dots.remove();
+    add('chat-bubble from-sai', text);
+  }
+
+  // yes / skip mark the button that a typed "yes" or "no" stands for
+  function showChips(options) {
+    shown = options;
+    chips.replaceChildren(...options.map(({ label, action, primary }) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      if (primary) button.className = 'primary';
+      button.addEventListener('click', () => { if (!busy) action(); });
+      return button;
+    }));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function resize() {
+    input.style.height = 'auto';
+    input.style.height = input.scrollHeight + 2 + 'px';
+  }
+
+  // Run one turn of the conversation with the composer locked while Sai "types"
+  async function turn(visitorText, next) {
+    if (busy) return;
+    setBusy(true);
+    showChips([]);
+    if (visitorText) add('chat-bubble from-visitor', visitorText);
+    await next();
+    setBusy(false);
+  }
+
+  function starters() {
+    showChips(Object.values(intents).filter(item => item.starter).map(item => ({
+      label: item.starter,
+      action: () => turn(item.starter, () => begin(item))
+    })));
+  }
+
+  async function begin(item) {
+    intent = item;
+    draft.topic = item.topic;
+    setStep('about');
+    await reply(withName(item.ask));
+    showChips(item.options.map(option => ({
+      label: option,
+      action: () => turn(option, () => {
+        const next = item.next && item.next[option];
+        return next ? begin(intents[next]) : startQuestions(option);
+      })
+    })));
+  }
+
+  async function startQuestions(about) {
+    draft.about = about;
+    draft.questions = [...((intent.byOption && intent.byOption[about]) || intent.questions)];
+    await askNext();
+  }
+
+  async function askNext() {
+    draft.current = draft.questions.shift() || null;
+    if (!draft.current) return askEmail();
+    const { ask, options = [], skip } = draft.current;
+    setStep('detail');
+    await reply(ask);
+    showChips([
+      ...options.map(option => ({ label: option, action: () => turn(option, () => takeDetail(option)) })),
+      // Skipping one question skips the ones that depend on it
+      ...(skip ? [{ label: skip, skip: true, action: () => turn(skip, askEmail) }] : [])
+    ]);
+    input.focus({ preventScroll: true });
+  }
+
+  async function takeDetail(text) {
+    const question = draft.current || {};
+    if (draft.extending) draft.lines.push(`${draft.lines.pop()}\n${text}`);
+    else draft.lines.push(question.label ? `${question.label}: ${text}` : text);
+    draft.extending = false;
+    if (!question.short && isUnclear(text) && !draft.nudged) {
+      // Ask once for more, but never trap anyone who has nothing to add
+      draft.nudged = draft.extending = true;
+      setStep('detail');
+      await reply(withName('I want to understand this properly{name}. Could you add a line or two?'));
+      showChips([{ label: "That's everything", skip: true, action: () => turn("That's everything", askEmail) }]);
+      return;
+    }
+    await askNext();
+  }
+
+  async function askEmail() {
+    draft.extending = false;
+    if (visitor.email) {
+      await askToConfirm();
+    } else {
+      setStep('email');
+      await reply(withName('Got it{name}. What email should I reply to?'));
+      input.focus({ preventScroll: true });
+    }
+  }
+
+  function useEmail(email) {
+    visitor.email = email;
+    return askToConfirm();
+  }
+
+  async function takeEmail(email) {
+    const fixed = fixEmail(email);
+    if (!fixed) return useEmail(email);
+    setStep('email');
+    await reply(`Just checking, did you mean ${fixed}?`);
+    showChips([
+      { label: 'Yes, use that', primary: true, yes: true, action: () => turn('Yes, use that', () => useEmail(fixed)) },
+      { label: 'No, keep mine', skip: true, action: () => turn('No, keep mine', () => useEmail(email)) }
+    ]);
+  }
+
+  async function offerNoEmail(text) {
+    await reply(text);
+    showChips([{ label: 'Send without email', skip: true, action: () => turn('Send without email', () => useEmail('')) }]);
+  }
+
+  async function takeName(text) {
+    const { name, extra } = isGreeting(text) ? { name: '' } : parseName(text);
+    if (name) {
+      visitor.name = name;
+      if (extra) draft.intro = text;
+      return welcome();
+    }
+    if (!isGreeting(text) && !isBrief(text)) {
+      // They went straight to their message: keep it and ask for the name once
+      const alreadyAsked = draft.lines.length > 0;
+      draft.lines.push(text);
+      if (alreadyAsked) return askEmail();
+      await reply("Thanks, I've noted that down. What should I call you?");
+      return offerSkipName();
+    }
+    if (++nameTries > 2) return welcome();
+    await reply(isGreeting(text) ? "Hey! And what's your name?" : "I didn't quite catch your name. What should I call you?");
+    offerSkipName();
+  }
+
+  function offerSkipName() {
+    showChips([{ label: 'Skip for now', skip: true, action: () => turn('Skip for now', welcome) }]);
+  }
+
+  async function welcome() {
+    if (draft.lines.length) {
+      if (visitor.name) await reply(`Nice to meet you, ${visitor.name}!`);
+      return askEmail();
+    }
+    setStep('message');
+    await reply(visitor.name ? `Nice to meet you, ${visitor.name}! What's on your mind?` : "No problem. What's on your mind?");
+    starters();
+  }
+
+  const messageText = () => [draft.intro && `Introduction: ${draft.intro}`, draft.lines.join('\n\n') || 'Just saying hi'].filter(Boolean).join('\n\n');
+
+  function summary() {
+    const text = messageText();
+    const letters = Array.from(text);   // whole characters, so an emoji is never cut in half
+    return [
+      `Topic: ${draft.topic}`,
+      draft.about && `About: ${draft.about}`,
+      `Message: ${letters.length > 240 ? letters.slice(0, 240).join('') + '…' : text}`,
+      `Reply to: ${visitor.email || 'no email given'}`
+    ].filter(Boolean).join('\n');
+  }
+
+  async function askToConfirm() {
+    setStep('confirm');
+    await reply(`Here's what I'll get:\n\n${summary()}\n\nShall I send it, or would you like to add anything?`);
+    confirmChips();
+  }
+
+  function confirmChips() {
+    const emailLabel = visitor.email ? 'Change email' : 'Add email';
+    showChips([
+      { label: 'Send it', primary: true, yes: true, silent: true, action: send },
+      { label: emailLabel, action: () => turn(emailLabel, async () => {
+        setStep('email');
+        await reply('No problem. What email should I use?');
+        input.focus({ preventScroll: true });
+      }) },
+      { label: 'Start over', action: () => turn('Start over', async () => {
+        draft = newDraft();
+        setStep('message');
+        await reply("No problem, I've cleared that. What's on your mind?");
+        starters();
+      }) }
+    ]);
+  }
+
+  function receive(text) {
+    const button = shown.find(item => plain(item.label) === plain(text))
+      || shown.find(item => (item.yes && isYes(text)) || (item.skip && isNo(text)));
+    if (button && plain(text)) {
+      if (button.silent) add('chat-bubble from-visitor', text);
+      return button.action();
+    }
+    return turn(text, async () => {
+      const email = findEmail(text);
+      if (step === 'name') {
+        await takeName(text);
+      } else if (step === 'message') {
+        const named = namedIntent(text);
+        if (isGreeting(text)) await begin(intents.hi);
+        else if (named) await begin(named);
+        else if (isNo(text) || isThanks(text)) {
+          await reply(withName(isNo(text) ? "All good{name}. I'm here if you think of anything." : "You're welcome{name}! I'm here if you think of anything else."));
+          starters();
+        } else await takeDetail(text);
+      } else if (step === 'about') {
+        // A full answer here is already the brief, so don't ask for it again
+        if (isNo(text)) await startQuestions('');
+        else if (isTopic(text)) await startQuestions(text);
+        else await takeDetail(text);
+      } else if (step === 'detail') {
+        await takeDetail(text);
+      } else if (step === 'email') {
+        if (email) await takeEmail(email);
+        else if (isNo(text)) await offerNoEmail("That's fine. I just won't be able to reply without one. You can still type it, or send your message as it is.");
+        else await offerNoEmail("That email doesn't look complete. It should be something like name@example.com.");
+      } else if (email && words(text) <= 5) {
+        // At the confirm step, a short line with an address is a correction, not part of the message
+        await takeEmail(email);
+      } else if (isNo(text)) {
+        await reply("Okay, I haven't sent it. You can add something, change the email or start over.");
+        confirmChips();
+      } else {
+        draft.lines.push(text);
+        await askToConfirm();
+      }
+    });
+  }
+
+  async function send() {
+    setBusy(true);
+    showChips([]);
+    const status = add('chat-status', 'Sending…');
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,   // don't leave "Sending…" up forever
+        body: JSON.stringify({
+          name: visitor.name || 'Not given',
+          email: visitor.email || undefined,
+          topic: draft.topic,
+          about: draft.about || 'Not specified',
+          message: messageText(),
+          _subject: `Portfolio: ${draft.topic} from ${visitor.name || 'a visitor'}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: form.elements._honey.value
+        })
+      });
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+      status.textContent = 'Sent ✓';
+      draft = newDraft();
+      setStep('message');
+      await reply(withName(`Thank you{name}! ${visitor.email ? `I'll get back to you at ${visitor.email}.` : "I'll read it soon."} Anything else on your mind?`));
+      starters();
+    } catch (error) {
+      console.warn('Contact message not sent:', error.message);
+      status.textContent = 'Not sent';
+      await reply("Sorry, that didn't go through. Your message is still here, so you can try again or send it from your email app.");
+      showChips([
+        { label: 'Try again', primary: true, yes: true, silent: true, action: send },
+        { label: 'Open email app', silent: true, action: () => {
+          window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Portfolio: ${draft.topic}`)}&body=${encodeURIComponent(messageText())}`;
+        } }
+      ]);
+    }
+    setBusy(false);
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || busy) return;
+    input.value = '';
+    resize();
+    receive(text);
+    input.focus();
   });
-}
+  input.addEventListener('input', resize);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  // Greet when the tablet scrolls into view
+  setStep('name');
+  new IntersectionObserver(async ([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    setBusy(true);
+    await reply("Hey, I'm Gowtham 👋");
+    await reply("What should I call you?");
+    offerSkipName();
+    setBusy(false);
+  }, { threshold: 0.3 }).observe(log);
+});
 
 function copyContactEmail(btn) {
   const email = 'saigowtham712@gmail.com';
