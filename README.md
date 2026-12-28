@@ -14,11 +14,17 @@ My personal portfolio website. I'm an **Infrastructure Specialist at Kyndryl** a
 ### About
 ![About section](assets/About%20Section.png)
 
+### Education
+![Education card with CGPA ring and PGCET ranks](assets/Education%20Section.png)
+
+### Career Journey
+![Career Journey with company logos](assets/Career%20Journey%20Section.png)
+
 ### Technical Arsenal
 ![Skills and interactive tech globe](assets/Technical%20Section.png)
 
 ### Featured Projects
-![Featured projects](assets/Projects%20Section.png)
+![Featured projects with animated drawings](assets/Projects%20Section.png)
 
 ### Beyond Code & Moments
 ![Moments and languages](assets/Beyond%20Code%20Section.png)
@@ -30,7 +36,9 @@ My personal portfolio website. I'm an **Infrastructure Specialist at Kyndryl** a
 
 ## What's on the Site
 - **Interactive tech globe:** a rotating Earth drawn on canvas, with my tools connected by glowing lines
-- **Career Journey:** expandable timeline of my roles, with experience letters
+- **Animated project cards:** each project has a small moving drawing that shows how it works, with full details one click away
+- **Education:** a CGPA ring and exam ranks that count up as you scroll to them
+- **Career Journey:** expandable timeline of my roles, with company logos and experience letters
 - **Sample test cases:** a preview of my QA work, with the full Excel workbook to download
 - **Contact chat:** a guided chat that sends messages to my inbox
 - **Certifications and moments:** scrollable certificates and photo carousels
@@ -79,4 +87,4 @@ Then open http://localhost:8000 in your browser.
 - **LinkedIn:** https://www.linkedin.com/in/chanchala-sai-gowtham-a06314322/
 - **GitHub:** https://github.com/Gowtham-071
 
-_Last updated: 27 December 2026_
+_Last updated: 28 December 2026_
