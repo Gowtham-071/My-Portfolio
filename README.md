@@ -46,14 +46,14 @@ My personal portfolio website. I'm an **Infrastructure Specialist at Kyndryl** a
 | [**Self-Healing Cloud Ops Monitoring**](https://github.com/Gowtham-071/cloud-ops-monitoring) | A monitoring lab that detects a stopped service, restarts it and logs the incident | Python, Prometheus, Alertmanager, Grafana, Docker Compose |
 | [**Real-Time System Monitoring Dashboard**](https://github.com/Gowtham-071/system-monitor-dashboard) | Tracks CPU, memory, disk and network usage, with alerts and CSV export | Python, Streamlit, psutil, Pandas |
 | [**ResQ – Disaster Analytics System**](https://github.com/Gowtham-071/ResQ) | Detects floods and wildfires from satellite and drone images. First Runner-Up at CAUSE 2025 | Python, Computer Vision, AI |
-| [**QA for Four RampUp Client Apps**](assets/RampUp_QA_Sample_Test_Cases.xlsx) | Sample test cases and defect logs for Dawa, Mangalmai, Mcube and Quedash | Manual QA, Playwright, JMeter |
+| [**QA for Four RampUp Client Projects**](assets/RampUp_QA_Sample_Test_Cases.xlsx) | Sample test cases and defect logs for Dawa, Mangalmai, Mcube and Quedash | Manual QA, Playwright, JMeter |
 
 ---
 
 ## Experience and Education
 - **Infrastructure Specialist, Kyndryl** (Oct 2026 – Present): enterprise IT infrastructure and networking
 - **Software Testing Intern, DragBin** (Jun – Oct 2026): testing on web, Windows, Ubuntu and Android ([letter](assets/DragBin_Chanchala_Sai_Gowtham.pdf))
-- **Software QA Tester, RampUp Infotech** (Jun – Aug 2026): end-to-end testing of four client apps ([letter](assets/Experience_Letter_Chanchala_Sai_Gowtham_Rampup.pdf))
+- **Software QA Tester, RampUp Infotech** (Jun – Aug 2026): end-to-end testing of four client projects ([letter](assets/Experience_Letter_Chanchala_Sai_Gowtham_Rampup.pdf))
 - **Data Preprocessing Intern, LucidML** (Oct 2025 – Mar 2026): preparing and checking AI training data ([letter](assets/Completion%20Letter_LucidML.pdf))
 - **B.Tech in Computer Science Engineering, CMR University** (2022 – 2026): CGPA 8.07
 

@@ -431,35 +431,84 @@ body {
 
 .edu-header {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
   margin-bottom: 2rem;
+}
+
+.edu-logo {
+  flex: none;
+  padding-right: 2rem;
+  border-right: 1px solid var(--border);
+}
+
+.edu-logo img {
+  display: block;
+  width: 196px;
+  height: auto;
+}
+
+.edu-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .edu-header h3 {
   font-size: 1.6rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .edu-degree {
   color: var(--text-gray);
   font-size: 1.1rem;
-}
-
-.edu-meta {
-  text-align: right;
+  margin-bottom: 0.4rem;
 }
 
 .edu-year {
   display: block;
   color: var(--primary);
   font-weight: 600;
-  margin-bottom: 0.5rem;
 }
 
-.edu-cgpa {
-  display: block;
+.edu-ring {
+  position: relative;
+  flex: none;
+  width: 104px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.edu-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.edu-ring circle {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 8;
+}
+
+.edu-ring .edu-ring-fill {
+  stroke: var(--success);
+  stroke-linecap: round;
+  stroke-dasharray: 80.7 100;
+}
+
+.edu-ring strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.4rem;
+}
+
+.edu-ring span {
   color: var(--text-gray);
-  font-size: 0.95rem;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .edu-coursework strong {
@@ -483,31 +532,63 @@ body {
 }
 
 .edu-exam-highlight {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
   margin-top: 1.8rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
 
+.exam-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.rank-cards {
+  flex: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.rank-card {
+  width: 132px;
+  overflow: hidden;
+  text-align: center;
+  background: rgba(14, 165, 233, 0.06);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  border-radius: 12px;
+}
+
+.rank-card b {
+  display: block;
+  padding: 0.45rem;
+  color: var(--primary);
+  font-size: 0.9rem;
+  background: rgba(14, 165, 233, 0.12);
+}
+
+.rank-card span {
+  display: block;
+  margin-top: 0.7rem;
+  color: var(--text-gray);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.edu-exam-highlight .rank-card strong {
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 0.7rem;
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
 .edu-exam-highlight strong {
+  text-wrap: balance;
   color: var(--text-light);
   display: block;
   margin-bottom: 0.8rem;
-}
-
-.exam-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-
-.exam-pills span {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: 1px solid rgba(16, 185, 129, 0.35);
 }
 
 .exam-note {
@@ -546,6 +627,29 @@ body {
 
 .timeline-header:hover {
   background: var(--bg-elevated);
+}
+
+.timeline-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.company-logo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 56px;
+  padding: 8px 10px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.company-logo img {
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .timeline-left h3 {
@@ -873,6 +977,131 @@ body {
 
 .award-card {
   border-color: var(--success);
+}
+
+.projects-featured .project-card {
+  padding: 1.25rem 1.5rem;
+}
+
+.project-visual {
+  margin-bottom: 1rem;
+  border: 1px solid rgba(14, 165, 233, 0.18);
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.14), rgba(14, 165, 233, 0.02) 72%);
+}
+
+.project-visual img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  padding: 8px;
+  object-fit: contain;
+}
+
+.projects-featured .project-badges {
+  margin-bottom: 0.75rem;
+}
+
+.projects-featured .project-card h3 {
+  font-size: 1.3rem;
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+.project-summary {
+  color: var(--text-gray);
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.project-summary strong {
+  color: var(--text-light);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.2rem;
+}
+
+.project-actions .project-link-btn {
+  align-self: auto;
+}
+
+.project-more-btn {
+  padding: 0.25rem 0;
+  color: var(--text-light);
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.project-more-btn::after {
+  content: '';
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin: 0 0.15em 0.2em 0.55em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.project-more-btn[aria-expanded="true"]::after {
+  transform: translateY(0.2em) rotate(225deg);
+}
+
+.project-more-btn:hover {
+  color: var(--primary);
+}
+
+.project-more {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-more .project-desc {
+  margin-bottom: 1rem;
+}
+
+.project-more .project-tech-inline {
+  margin-bottom: 0.25rem;
+}
+
+@media (min-width: 1025px) {
+  .featured-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 2.5rem;
+  }
+
+  .featured-card > * {
+    grid-column: 1;
+  }
+
+  .featured-card .project-badges {
+    align-self: end;
+  }
+
+  .featured-card .project-visual {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    margin: 0;
+  }
+
+  .featured-card .project-visual img {
+    height: 280px;
+  }
+
+  .featured-card .project-more {
+    grid-column: 1 / -1;
+  }
 }
 
 .project-badges {
@@ -2077,17 +2306,61 @@ body {
   }
 
   .edu-header {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: left;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem;
   }
 
-  .edu-meta {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 1rem;
-    text-align: left;
+  .edu-logo {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .edu-logo img {
+    width: 150px;
+  }
+
+  .edu-info {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  .edu-header h3 {
+    font-size: 1.3rem;
+  }
+
+  .edu-degree {
+    font-size: 1rem;
+  }
+
+  .edu-ring {
+    width: 88px;
+    height: 88px;
+  }
+
+  .edu-exam-highlight {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .exam-info {
+    display: contents;
+  }
+
+  .rank-cards {
+    width: 100%;
+    order: 1;
+    margin: 0.4rem 0 0.6rem;
+  }
+
+  .rank-card {
+    flex: 0 1 132px;
+  }
+
+  .exam-note,
+  .exam-info .verify-cert-btn {
+    order: 2;
   }
 
   .course-pills {
@@ -2119,6 +2392,16 @@ body {
 
   .timeline-item.active .timeline-details {
     padding: 0 1.25rem 1.5rem;
+  }
+
+  .timeline-left {
+    gap: 0.9rem;
+  }
+
+  .company-logo {
+    width: 76px;
+    height: 46px;
+    padding: 6px 8px;
   }
 
   .timeline-left h3 {
@@ -2195,6 +2478,33 @@ body {
   .section-container-wide-flex {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .projects-featured .project-card {
+    padding: 1rem;
+  }
+
+  .projects-featured .project-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .project-visual img {
+    height: auto;
+    max-height: 260px;
+    padding: 6px;
+  }
+
+  .project-summary {
+    font-size: 0.95rem;
+  }
+
+  .project-actions {
+    column-gap: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .project-more-btn {
+    padding: 0.5rem 0;
   }
 
   .project-card {

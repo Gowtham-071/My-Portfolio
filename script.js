@@ -604,6 +604,49 @@ function renderQaTab(tabKey) {
   if (bodyEl) bodyEl.scrollTop = 0;
 }
 
+// Education: the CGPA ring fills and the numbers count up once, when they scroll into view.
+// The real values stay in index.html, so they still show if this never runs.
+(function () {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) return;
+  const items = [...document.querySelectorAll('.edu-ring, .rank-card')].map(box => {
+    const num = box.querySelector('strong');
+    const text = num.textContent.trim();
+    return { box, num, text, end: parseFloat(text), decimals: (text.split('.')[1] || '').length, ring: box.querySelector('.edu-ring-fill') };
+  });
+  const FULL = 80.7; // the ring at 8.07 out of 10
+  function draw(it, part) {
+    it.num.textContent = part >= 1 ? it.text : (it.end * part).toFixed(it.decimals);
+    if (it.ring) {
+      it.ring.style.strokeDasharray = part >= 1 ? '' : (FULL * part) + ' 100';
+      it.ring.style.opacity = part > 0 ? '' : 0;
+    }
+  }
+  function run(it) {
+    const start = performance.now(), time = 1800;
+    (function step(now) {
+      const t = it.done ? 1 : Math.min(Math.max((now - start) / time, 0), 1);
+      draw(it, 1 - Math.pow(1 - t, 3));
+      if (t < 1) requestAnimationFrame(step);
+    })(start);
+  }
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    seen.unobserve(e.target);
+    run(items.find(it => it.box === e.target));
+  }), { threshold: 0.6 });
+  items.forEach(it => { draw(it, 0); seen.observe(it.box); });
+  window.addEventListener('beforeprint', () => items.forEach(it => { it.done = true; draw(it, 1); }));
+})();
+
+// Projects: open or close the full description and tools of one card
+function toggleProject(btn) {
+  const open = btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', open);
+  btn.textContent = open ? 'Hide details' : 'More details';
+  document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+}
+
 function openQaModal(defaultTab = 'dawa') {
   const modal = document.getElementById('qaPreviewModal');
   if (!modal) return;

@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Sai Gowtham, Infrastructure Specialist at Kyndryl">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="./style.css?v=20261227i">
+  <link rel="stylesheet" href="./style.css?v=20261228m">
 </head>
 
 <body>
@@ -143,13 +143,21 @@
 
       <div class="education-card">
         <div class="edu-header">
-          <div>
+          <a class="edu-logo" href="https://cmr.edu.in/" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/cmr-university-logo.svg" alt="CMR University website" width="196" height="80">
+          </a>
+          <div class="edu-info">
             <h3>CMR University, Bangalore</h3>
             <p class="edu-degree">B.Tech in Computer Science Engineering</p>
-          </div>
-          <div class="edu-meta">
             <span class="edu-year">Jan 2022 – Jun 2026 · Graduated</span>
-            <span class="edu-cgpa">CGPA: 8.07</span>
+          </div>
+          <div class="edu-ring" role="img" aria-label="CGPA 8.07 out of 10">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="43" />
+              <circle class="edu-ring-fill" cx="50" cy="50" r="43" pathLength="100" />
+            </svg>
+            <strong>8.07</strong>
+            <span>CGPA</span>
           </div>
         </div>
         <div class="edu-coursework">
@@ -165,19 +173,29 @@
           </div>
         </div>
         <div class="edu-exam-highlight">
-          <strong>Competitive Exam Milestone — Karnataka PGCET 2026 (Aug 2026):</strong>
-          <div class="exam-pills">
-            <span>MBA — 51 Marks | Rank 927</span>
-            <span>M.Tech — 49 Marks | Rank 3353</span>
+          <div class="exam-info">
+            <strong>Competitive Exam Milestone — Karnataka PGCET 2026 (Aug 2026):</strong>
+            <p class="exam-note">Opted to step directly into enterprise industry at Kyndryl rather than pursuing PG
+              counseling.</p>
+            <a href="./assets/PGCET_2026_Scorecard.jpg" target="_blank" class="verify-cert-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Verify Scorecard
+            </a>
           </div>
-          <p class="exam-note">Opted to step directly into enterprise industry at Kyndryl rather than pursuing PG
-            counseling.</p>
-          <a href="./assets/PGCET_2026_Scorecard.jpg" target="_blank" class="verify-cert-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            Verify Scorecard
-          </a>
+          <div class="rank-cards">
+            <div class="rank-card">
+              <b>MBA</b>
+              <span>Rank</span>
+              <strong>927</strong>
+            </div>
+            <div class="rank-card">
+              <b>M.Tech</b>
+              <span>Rank</span>
+              <strong>3353</strong>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -195,8 +213,11 @@
         <div class="timeline-item active">
           <div class="timeline-header" onclick="toggleTimeline(this)">
             <div class="timeline-left">
-              <h3>Kyndryl</h3>
-              <p class="role">Infrastructure Specialist</p>
+              <span class="company-logo"><img src="./assets/logos/kyndryl.svg" alt=""></span>
+              <div>
+                <h3>Kyndryl</h3>
+                <p class="role">Infrastructure Specialist</p>
+              </div>
             </div>
             <div class="timeline-right">
               <span class="date">Oct 2026 – Present</span>
@@ -233,8 +254,11 @@
         <div class="timeline-item">
           <div class="timeline-header" onclick="toggleTimeline(this)">
             <div class="timeline-left">
-              <h3>DragBin</h3>
-              <p class="role">Software Testing Intern (Cross-Platform QA &amp; Product)</p>
+              <span class="company-logo"><img src="./assets/logos/dragbin.png" alt=""></span>
+              <div>
+                <h3>DragBin</h3>
+                <p class="role">Software Testing Intern (Cross-Platform QA &amp; Product)</p>
+              </div>
             </div>
             <div class="timeline-right">
               <span class="date">Jun 2026 – Oct 2026</span>
@@ -285,8 +309,11 @@
         <div class="timeline-item">
           <div class="timeline-header" onclick="toggleTimeline(this)">
             <div class="timeline-left">
-              <h3>RampUp Infotech</h3>
-              <p class="role">Software Quality Assurance Tester</p>
+              <span class="company-logo"><img src="./assets/logos/rampup.png" alt=""></span>
+              <div>
+                <h3>RampUp Infotech</h3>
+                <p class="role">Software Quality Assurance Tester</p>
+              </div>
             </div>
             <div class="timeline-right">
               <span class="date">Jun 2026 – Aug 2026</span>
@@ -347,8 +374,11 @@
         <div class="timeline-item">
           <div class="timeline-header" onclick="toggleTimeline(this)">
             <div class="timeline-left">
-              <h3>OPPO</h3>
-              <p class="role">Beta Tester (Confidential Program)</p>
+              <span class="company-logo"><img src="./assets/logos/oppo.svg" alt=""></span>
+              <div>
+                <h3>OPPO</h3>
+                <p class="role">Beta Tester (Confidential Program)</p>
+              </div>
             </div>
             <div class="timeline-right">
               <span class="date">Dec 2025 – Jun 2026</span>
@@ -383,8 +413,11 @@
         <div class="timeline-item">
           <div class="timeline-header" onclick="toggleTimeline(this)">
             <div class="timeline-left">
-              <h3>Edunet Foundation (AICTE - EduSkills)</h3>
-              <p class="role">AI &amp; ML Intern</p>
+              <span class="company-logo"><img src="./assets/logos/edunet.png" alt=""></span>
+              <div>
+                <h3>Edunet Foundation (AICTE - EduSkills)</h3>
+                <p class="role">AI &amp; ML Intern</p>
+              </div>
             </div>
             <div class="timeline-right">
               <span class="date">Jan 2026 – Mar 2026</span>
@@ -425,8 +458,11 @@
         <div class="timeline-item">
           <div class="timeline-header" onclick="toggleTimeline(this)">
             <div class="timeline-left">
-              <h3>LucidML</h3>
-              <p class="role">Data Preprocessing Intern</p>
+              <span class="company-logo"><img src="./assets/logos/lucidml.png" alt=""></span>
+              <div>
+                <h3>LucidML</h3>
+                <p class="role">Data Preprocessing Intern</p>
+              </div>
             </div>
             <div class="timeline-right">
               <span class="date">Oct 2025 – Mar 2026</span>
@@ -465,8 +501,11 @@
         <div class="timeline-item">
           <div class="timeline-header" onclick="toggleTimeline(this)">
             <div class="timeline-left">
-              <h3>AICTE TechSaksham</h3>
-              <p class="role">AI Intern</p>
+              <span class="company-logo"><img src="./assets/logos/techsaksham.png" alt=""></span>
+              <div>
+                <h3>AICTE TechSaksham</h3>
+                <p class="role">AI Intern</p>
+              </div>
             </div>
             <div class="timeline-right">
               <span class="date">Feb – Apr 2025</span>
@@ -518,26 +557,26 @@
             <h3>AI & ML</h3>
             <div class="skill-icons">
               <div class="skill-icon" title="TensorFlow">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
+                <img src="./assets/skills/tensorflow.svg"
                   alt="TensorFlow">
                 <span>TensorFlow</span>
               </div>
               <div class="skill-icon" title="OpenCV">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" alt="OpenCV">
+                <img src="./assets/skills/opencv.svg" alt="OpenCV">
                 <span>OpenCV</span>
               </div>
               <div class="skill-icon" title="PyTorch">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg"
+                <img src="./assets/skills/pytorch.svg"
                   alt="PyTorch">
                 <span>PyTorch</span>
               </div>
               <div class="skill-icon" title="Scikit-learn">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg"
+                <img src="./assets/skills/scikit-learn.svg"
                   alt="Scikit-learn">
                 <span>Scikit-learn</span>
               </div>
               <div class="skill-icon" title="Flask">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask"
+                <img src="./assets/skills/flask.svg" alt="Flask"
                   class="invert-on-dark">
                 <span>Flask</span>
               </div>
@@ -552,15 +591,15 @@
             <h3>Languages &amp; OS</h3>
             <div class="skill-icons">
               <div class="skill-icon" title="Python">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                <img src="./assets/skills/python.svg" alt="Python">
                 <span>Python</span>
               </div>
               <div class="skill-icon" title="SQL">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="SQL">
+                <img src="./assets/skills/azuresqldatabase.svg" alt="SQL">
                 <span>SQL</span>
               </div>
               <div class="skill-icon" title="Linux">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux">
+                <img src="./assets/skills/linux.svg" alt="Linux">
                 <span>Linux</span>
               </div>
             </div>
@@ -597,33 +636,33 @@
             <h3>Tools & Platforms</h3>
             <div class="skill-icons">
               <div class="skill-icon" title="Git">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                <img src="./assets/skills/git.svg" alt="Git">
                 <span>Git</span>
               </div>
               <div class="skill-icon" title="GitHub">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"
+                <img src="./assets/skills/github.svg" alt="GitHub"
                   class="invert-on-dark">
                 <span>GitHub</span>
               </div>
               <div class="skill-icon" title="Docker">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+                <img src="./assets/skills/docker.svg" alt="Docker">
                 <span>Docker</span>
               </div>
               <div class="skill-icon" title="Jupyter">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg"
+                <img src="./assets/skills/jupyter.svg"
                   alt="Jupyter">
                 <span>Jupyter</span>
               </div>
               <div class="skill-icon" title="VS Code">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code">
+                <img src="./assets/skills/vscode.svg" alt="VS Code">
                 <span>VS Code</span>
               </div>
               <div class="skill-icon" title="Figma">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma">
+                <img src="./assets/skills/figma.svg" alt="Figma">
                 <span>Figma</span>
               </div>
               <div class="skill-icon" title="Bash">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" alt="Bash"
+                <img src="./assets/skills/bash.svg" alt="Bash"
                   class="invert-on-dark">
                 <span>Bash</span>
               </div>
@@ -634,16 +673,16 @@
             <h3>Data & Analytics</h3>
             <div class="skill-icons">
               <div class="skill-icon" title="Pandas">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas"
+                <img src="./assets/skills/pandas.svg" alt="Pandas"
                   class="white-on-dark">
                 <span>Pandas</span>
               </div>
               <div class="skill-icon" title="NumPy">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy">
+                <img src="./assets/skills/numpy.svg" alt="NumPy">
                 <span>NumPy</span>
               </div>
               <div class="skill-icon" title="Matplotlib">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Matplotlib_icon.svg" alt="Matplotlib">
+                <img src="./assets/skills/matplotlib.svg" alt="Matplotlib">
                 <span>Matplotlib</span>
               </div>
             </div>
@@ -688,41 +727,58 @@
 
           <!-- 1. Financial Processing - FIRST -->
           <div class="project-card featured-card">
+            <div class="project-visual">
+              <img src="./assets/projects/forgery.svg?v=3" alt="Animation: documents pass image, text, arithmetic and vendor checks, then come out as genuine or forged" width="660" height="480">
+            </div>
             <div class="project-badges">
               <span class="badge-featured">Featured</span>
               <span class="badge-ieee">IEEE ICDCA 2026</span>
             </div>
             <h3>A Multi-Modal Approach to Automated Financial Document Forgery Detection</h3>
-            <p class="project-desc">Four-stream multi-modal forgery detection system combining CNN visual forensics,
+            <p class="project-summary">Checks each invoice in four ways to catch forged ones. <strong>85.0% accuracy</strong> on <strong>3,786 invoices</strong>, with audit time cut from 9+ minutes to under 30 seconds.</p>
+            <div class="project-actions">
+              <button type="button" class="project-more-btn" aria-expanded="false" aria-controls="more-forgery" onclick="toggleProject(this)">More details</button>
+              <a href="https://ieeexplore.ieee.org/document/11620092/" target="_blank" rel="noopener" class="project-link">Read Paper on
+                IEEE Xplore →</a>
+              <a href="https://github.com/Gowtham-071/Multi-Modal-Approach-to-Automated-Financial-Document-Forgery-Detection"
+                target="_blank" class="project-link">View Repository →</a>
+            </div>
+            <div class="project-more" id="more-forgery" hidden>
+              <p class="project-desc">Four-stream multi-modal forgery detection system combining CNN visual forensics,
               triple-OCR consensus (Tesseract, EasyOCR, PaddleOCR), arithmetic semantic validation, and vendor registry
               checks with a Flask ELA heatmap dashboard. Achieved <strong>85.0% accuracy</strong> and <strong>0.926
                 AUC-ROC</strong> across a <strong>3,786-invoice</strong> benchmark, cutting audit time from 9+ minutes
               to under 30 seconds. Published at <strong>IEEE ICDCA 2026</strong>.</p>
-            <div class="project-tech-inline">
+              <div class="project-tech-inline">
               <span>Python</span>
               <span>CNN</span>
               <span>Triple-OCR</span>
               <span>Flask &amp; ELA</span>
               <span>Semantic Validation</span>
             </div>
-            <div style="display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;">
-              <a href="https://ieeexplore.ieee.org/document/11620092/" target="_blank" rel="noopener" class="project-link">Read Paper on
-                IEEE Xplore →</a>
-              <a href="https://github.com/Gowtham-071/Multi-Modal-Approach-to-Automated-Financial-Document-Forgery-Detection"
-                target="_blank" class="project-link">View Repository →</a>
             </div>
           </div>
 
           <!-- 2. Self-Healing Cloud Ops Monitoring - SECOND -->
           <div class="project-card">
+            <div class="project-visual">
+              <img src="./assets/projects/cloud.svg?v=3" alt="Animation: a service goes down, Prometheus and Alertmanager notice, and the webhook restarts it" width="660" height="480">
+            </div>
             <div class="project-badges">
               <span class="badge-infra">Cloud Operations</span>
             </div>
             <h3>Self-Healing Cloud Ops Monitoring</h3>
-            <p class="project-desc">A monitoring lab that detects when a service stops, restarts it automatically,
+            <p class="project-summary">Spots a stopped service, restarts it and confirms it is healthy, usually within <strong>18–29 seconds</strong>.</p>
+            <div class="project-actions">
+              <button type="button" class="project-more-btn" aria-expanded="false" aria-controls="more-cloud" onclick="toggleProject(this)">More details</button>
+              <a href="https://github.com/Gowtham-071/cloud-ops-monitoring" target="_blank" class="project-link">View
+              Repository →</a>
+            </div>
+            <div class="project-more" id="more-cloud" hidden>
+              <p class="project-desc">A monitoring lab that detects when a service stops, restarts it automatically,
               confirms it is healthy, and logs the incident, usually within <strong>18–29 seconds</strong>. If the
               service keeps crashing, it stops restarting and raises an alert instead.</p>
-            <div class="project-tech-inline">
+              <div class="project-tech-inline">
               <span>Python</span>
               <span>Prometheus</span>
               <span>Alertmanager</span>
@@ -730,67 +786,93 @@
               <span>Docker Compose</span>
               <span>GitHub Actions</span>
             </div>
-            <a href="https://github.com/Gowtham-071/cloud-ops-monitoring" target="_blank" class="project-link">View
-              Repository →</a>
+            </div>
           </div>
 
           <!-- 3. System Monitoring Dashboard - THIRD -->
           <div class="project-card">
+            <div class="project-visual">
+              <img src="./assets/projects/monitor.svg?v=3" alt="Animation: live CPU, memory, disk and network bars, with an alert when memory passes 85%" width="660" height="480">
+            </div>
             <div class="project-badges">
               <span class="badge-infra">IT Infrastructure</span>
             </div>
             <h3>Real-Time System Monitoring Dashboard</h3>
-            <p class="project-desc">Built a real-time system health monitor tracking CPU, memory, disk, and network
+            <p class="project-summary">Shows live CPU, memory, disk and network usage, and warns you when a limit is crossed.</p>
+            <div class="project-actions">
+              <button type="button" class="project-more-btn" aria-expanded="false" aria-controls="more-monitor" onclick="toggleProject(this)">More details</button>
+              <a href="https://github.com/Gowtham-071/system-monitor-dashboard" target="_blank" class="project-link">View
+              Repository →</a>
+            </div>
+            <div class="project-more" id="more-monitor" hidden>
+              <p class="project-desc">Built a real-time system health monitor tracking CPU, memory, disk, and network
               telemetry with historical performance charts, top-process tracking, threshold alerts (CPU &gt;80%, Memory
               &gt;85%, Disk &gt;90%), and CSV log export for diagnostics and reporting.</p>
-            <div class="project-tech-inline">
+              <div class="project-tech-inline">
               <span>Python</span>
               <span>Streamlit</span>
               <span>psutil</span>
               <span>Pandas</span>
               <span>CSV Reporting</span>
             </div>
-            <a href="https://github.com/Gowtham-071/system-monitor-dashboard" target="_blank" class="project-link">View
-              Repository →</a>
+            </div>
           </div>
 
           <!-- 4. ResQ - FOURTH -->
           <div class="project-card award-card">
+            <div class="project-visual">
+              <img src="./assets/projects/resq.svg?v=3" alt="Animation: a drone finds a flooded zone and a rescue team is sent to the victim" width="660" height="480">
+            </div>
             <div class="project-badges">
               <span class="badge-award">🏆 First Runner-Up</span>
               <span class="badge-cause">CAUSE 2025</span>
             </div>
             <h3>ResQ – Disaster Analytics System</h3>
-            <p class="project-desc">AI-powered disaster response system that detects floods and wildfires from satellite
+            <p class="project-summary">Finds floods and wildfires in satellite and drone images, and connects victims with rescue teams.</p>
+            <div class="project-actions">
+              <button type="button" class="project-more-btn" aria-expanded="false" aria-controls="more-resq" onclick="toggleProject(this)">More details</button>
+              <a href="https://github.com/Gowtham-071/ResQ" target="_blank" class="project-link">View Repository →</a>
+            </div>
+            <div class="project-more" id="more-resq" hidden>
+              <p class="project-desc">AI-powered disaster response system that detects floods and wildfires from satellite
               and drone imagery. It identifies the affected zones to support response planning, and its web app connects
               victims with rescue teams for faster coordination on the ground.</p>
-            <div class="project-tech-inline">
+              <div class="project-tech-inline">
               <span>Computer Vision</span>
               <span>AI</span>
               <span>Python</span>
               <span>Satellite &amp; Drone Data</span>
             </div>
-            <a href="https://github.com/Gowtham-071/ResQ" target="_blank" class="project-link">View Repository →</a>
+            </div>
           </div>
 
           <!-- 5. RampUp Infotech QA case study - FIFTH -->
           <div class="project-card">
+            <div class="project-visual">
+              <img src="./assets/projects/qa.svg?v=3" alt="Animation: a test case sheet is filled in row by row; three pass, one fails and is logged as a defect" width="660" height="480">
+            </div>
             <div class="project-badges">
               <span class="badge-qa">QA Case Study</span>
-              <span class="badge-qa">4 Client Apps</span>
+              <span class="badge-qa">4 Client Projects</span>
             </div>
-            <h3>QA for Four RampUp Client Apps</h3>
-            <p class="project-desc">End-to-end QA for four client projects: <strong>Dawa</strong> (e-pharmacy and CRM),
+            <h3>QA for Four RampUp Client Projects</h3>
+            <p class="project-summary">Tested <strong>Dawa</strong>, <strong>Mangalmai</strong>, <strong>Mcube</strong> and <strong>Quedash</strong> end to end, with real sample test cases.</p>
+            <div class="project-actions">
+              <button type="button" class="project-more-btn" aria-expanded="false" aria-controls="more-qa" onclick="toggleProject(this)">More details</button>
+              <button type="button" onclick="openQaModal('dawa')" class="project-link-btn">View Sample Test Cases →</button>
+            </div>
+            <div class="project-more" id="more-qa" hidden>
+              <p class="project-desc">End-to-end QA for four client projects: <strong>Dawa</strong> (e-pharmacy and CRM),
               <strong>Mangalmai</strong> (e-commerce and CMS), <strong>Mcube</strong> (India and Dubai store parity) and
               <strong>Quedash</strong> (sales analytics). The sample workbook covers test design, edge cases and defect
               logs.</p>
-            <div class="project-tech-inline">
+              <div class="project-tech-inline">
               <span>Manual QA</span>
               <span>Playwright</span>
               <span>JMeter</span>
               <span>Data Reconciliation</span>
             </div>
-            <button type="button" onclick="openQaModal('dawa')" class="project-link-btn">View Sample Test Cases →</button>
+            </div>
           </div>
 
         </div>
@@ -1169,7 +1251,7 @@
     <p>&copy; 2026 Chanchala Sai Gowtham. Built with precision and continuous growth.</p>
   </footer>
 
-  <script src="./script.js?v=20261227m"></script>
+  <script src="./script.js?v=20261228m"></script>
 </body>
 
 </html>
